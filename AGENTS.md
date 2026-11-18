@@ -25,7 +25,7 @@ Refer to ./.agents/skills/remix/SKILL.md
 - `app/actions/public/` contains the browser runtime entry and interactive prompt button
 - `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs
 - `app/router.ts` wires routes to route handlers and installs the standard Remix UI renderer used by actions
-- `app/entry.server.tsx` is the Cloudflare Worker fetch handler
+- `app/entry.server.ts` is the Cloudflare Worker fetch handler
 - `app/assets.ts` resolves browser script and stylesheet URLs from the Pitlane Vite manifest
 - `vite.config.ts` composes Pitlane's Remix plugin with the Cloudflare Vite plugin
 - `cloudflare.config.ts` names the Worker and its environment bindings

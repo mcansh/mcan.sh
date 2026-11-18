@@ -13,7 +13,7 @@ process.env.SENTRY_REPORT_URL = "https://reports.example.com/csp"
 delete process.env.SENTRY_DSN
 delete process.env.VITE_SENTRY_DSN
 
-const { default: workerAdapter, createWorker } = await import("./entry.server.tsx")
+const { default: workerAdapter, createWorker } = await import("./entry.server.ts")
 const { createApp } = await import("./router.tsx")
 const { parseEnv } = await import("./utils/env.ts")
 
