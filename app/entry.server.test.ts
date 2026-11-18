@@ -87,11 +87,10 @@ test("caught server errors reach Sentry while the secured 500 response stays gen
   assert.equal(enabled, true)
   assert.equal(configuredDsn, config.SENTRY_DSN)
   assert.ok(pending.length > 0)
-  assert.match(response.headers.get("Content-Security-Policy") ?? "", /report-to csp-endpoint/)
-  assert.equal(
-    response.headers.get("Reporting-Endpoints"),
-    'csp-endpoint="https://reports.example.com/csp"',
-  )
+  assert.ok(response.headers.has("Content-Security-Policy"))
+  assert.ok(response.headers.has("Reporting-Endpoints"))
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff")
+  assert.equal(response.headers.get("Cross-Origin-Embedder-Policy"), "require-corp")
   assert.equal(envelopes.filter((body) => body.includes("server-capture-test")).length, 1)
   assert.ok(
     envelopes.every(

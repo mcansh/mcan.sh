@@ -19,7 +19,6 @@
     "lint": "oxlint --fix"
   },
   "dependencies": {
-    "@mcansh/http-helmet": "^0.13.2",
     "@sdxc/seo": "2026.11.29",
     "@sentry/browser": "^11.23.0",
     "@sentry/cloudflare": "^11.23.0",

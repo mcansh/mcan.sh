@@ -1,7 +1,7 @@
 import { css } from "remix/component"
 import { getContext } from "remix/middleware/async-context"
 
-import { getNonce } from "../middleware/security-headers.ts"
+import { getNonce } from "../middleware/csp.ts"
 import { routes } from "../routes.ts"
 import { personUrl } from "../utils/canonical-host.ts"
 import { getOpenGraphImageUrl } from "../utils/cloudinary.ts"
@@ -81,7 +81,8 @@ export function ResumePage() {
         <p>Senior Software Engineer</p>
         <p>
           Shelby Township, MI · <a href="mailto:logan+resume@mcan.sh">logan+resume@mcan.sh</a> ·{" "}
-          <a href="https://www.mcan.sh/">mcan.sh</a> · <a href="https://github.com/mcansh">GitHub</a> ·{" "}
+          <a href="https://www.mcan.sh/">mcan.sh</a> ·{" "}
+          <a href="https://github.com/mcansh">GitHub</a> ·{" "}
           <a href="https://linkedin.com/in/loganmcansh">LinkedIn</a>
         </p>
         <p>

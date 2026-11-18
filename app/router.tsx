@@ -8,7 +8,8 @@ import { createRouter } from "remix/router"
 import controller from "./actions/controller.tsx"
 import { assets } from "./assets.ts"
 import { appConfig } from "./middleware/config.ts"
-import { securityHeaders } from "./middleware/security-headers.ts"
+import { contentSecurityPolicy } from "./middleware/csp.ts"
+import { securityHeaderMiddleware } from "./middleware/security-headers.ts"
 import { routes } from "./routes.ts"
 import { NotFoundPage } from "./ui/not-found-page.tsx"
 import type { AppConfig } from "./utils/env.ts"
@@ -33,7 +34,8 @@ export function createApp(config: AppConfig) {
   let router = createRouter<AppContext>({
     middleware: [
       appConfig(config),
-      securityHeaders(config),
+      contentSecurityPolicy(config),
+      ...securityHeaderMiddleware,
       asyncContext(),
       staticFiles("./public", { index: false, lastModified: true }),
       renderMiddleware,

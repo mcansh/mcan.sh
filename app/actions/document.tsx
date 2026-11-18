@@ -6,7 +6,7 @@ import { ImportMap } from "remix/component/server"
 import { getContext } from "remix/middleware/async-context"
 
 import { scriptEntry, stylesheetHref } from "../assets.ts"
-import { getNonce } from "../middleware/security-headers.ts"
+import { getNonce } from "../middleware/csp.ts"
 import { routes } from "../routes.ts"
 import { getCanonicalHref, getSeo } from "../utils/public-origin.ts"
 import { bodyFontStylesheetUrl, fontConfigAt } from "./public/fonts.ts"
