@@ -7,9 +7,14 @@ import { createRouter } from "remix/router"
 
 import controller from "./actions/controller.tsx"
 import { assets } from "./assets.ts"
+import { coep } from "./middleware/coep.ts"
 import { appConfig } from "./middleware/config.ts"
+import { coop } from "./middleware/coop.ts"
+import { corp } from "./middleware/corp.ts"
 import { contentSecurityPolicy } from "./middleware/csp.ts"
-import { securityHeaderMiddleware } from "./middleware/security-headers.ts"
+import { permissionsPolicy } from "./middleware/permissions-policy.ts"
+import { responseHeaders } from "./middleware/response-headers.ts"
+import { browserHeaders } from "./middleware/security-headers.ts"
 import { routes } from "./routes.ts"
 import { NotFoundPage } from "./ui/not-found-page.tsx"
 import type { AppConfig } from "./utils/env.ts"
@@ -35,7 +40,11 @@ export function createApp(config: AppConfig) {
     middleware: [
       appConfig(config),
       contentSecurityPolicy(config),
-      ...securityHeaderMiddleware,
+      coep(),
+      coop(),
+      corp(),
+      permissionsPolicy,
+      responseHeaders(browserHeaders),
       asyncContext(),
       staticFiles("./public", { index: false, lastModified: true }),
       renderMiddleware,

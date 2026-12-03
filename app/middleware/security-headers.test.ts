@@ -8,7 +8,7 @@ import { coop } from "./coop.ts"
 import { corp } from "./corp.ts"
 import { contentSecurityPolicy } from "./csp.ts"
 import { permissionsPolicy } from "./permissions-policy.ts"
-import { securityHeaderMiddleware } from "./security-headers.ts"
+import { applySecurityHeaders as applyResponseSecurityHeaders } from "./security-headers.ts"
 
 process.env.CLOUDINARY_CLOUD_NAME = "security-test"
 process.env.SENTRY_REPORT_URL = "https://reports.example.com/csp"
@@ -57,8 +57,8 @@ async function applySecurityHeaders(
   configForRequest = config,
 ) {
   return createRouter({
-    middleware: [contentSecurityPolicy(configForRequest), ...securityHeaderMiddleware],
-    defaultHandler: () => response,
+    middleware: [contentSecurityPolicy(configForRequest)],
+    defaultHandler: () => applyResponseSecurityHeaders(response),
   }).fetch(request)
 }
 

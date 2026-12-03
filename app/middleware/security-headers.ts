@@ -1,10 +1,10 @@
-import { coep, coepHeaders } from "./coep.ts"
-import { coop, coopHeaders } from "./coop.ts"
-import { corp, corpHeaders } from "./corp.ts"
-import { permissionsPolicy, permissionsPolicyHeaders } from "./permissions-policy.ts"
-import { responseHeaders, withResponseHeaders } from "./response-headers.ts"
+import { coepHeaders } from "./coep.ts"
+import { coopHeaders } from "./coop.ts"
+import { corpHeaders } from "./corp.ts"
+import { permissionsPolicyHeaders } from "./permissions-policy.ts"
+import { withResponseHeaders } from "./response-headers.ts"
 
-const browserHeaders = {
+export const browserHeaders = {
   "Referrer-Policy": "same-origin",
   "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
   "X-Content-Type-Options": "nosniff",
@@ -20,14 +20,6 @@ const securityHeaderValues = {
   ...permissionsPolicyHeaders,
   ...browserHeaders,
 }
-
-export const securityHeaderMiddleware = [
-  coep(),
-  coop(),
-  corp(),
-  permissionsPolicy,
-  responseHeaders(browserHeaders),
-]
 
 export function applySecurityHeaders(response: Response): Response {
   return withResponseHeaders(response, securityHeaderValues)
