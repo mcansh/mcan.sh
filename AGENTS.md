@@ -1,6 +1,6 @@
-# Mcan.sh Agent Guide
+# mcan.sh Agent Guide
 
-This app was scaffolded with `remix new`. Use these conventions when continuing to build it out.
+This app was scaffolded with `remix new` and modified to work with [pitlane](https://pitlane.tools/). Use these conventions when continuing to build it out.
 
 ## Commands
 
@@ -16,31 +16,25 @@ npm run typecheck
 
 ## Building Features
 
-Refer to ./.agents/skills/remix/SKILL.md
+Refer to `./.agents/skills/remix/SKILL.md` for the full Remix mental model and how to find guides and API READMEs through `node_modules/remix/INDEX.md`.
+
+### Interactive Components
+
+- Wrap browser-hydrated components in `clientEntry(import.meta.url, Component)` inside `app/**/public/*.tsx` (props passed from SSR must be JSON-serializable).
+- A component's setup function runs once per instance and returns a render function. Store state in setup locals, mutate them, and call `handle.update()` to re-render; read changing props from `handle.props`.
+- Event handlers use `mix={on('click', async (event, signal) => ...)}`. The handler `signal` aborts automatically on re-entry or unmount — pass `{ signal }` to `fetch()` and check `if (signal.aborted) return`.
+- Schedule mount or post-commit browser work with `handle.queueTask((signal) => ...)`.
 
 ## Starter Layout
 
-- `app/actions/controller.tsx` owns the top-level route actions
-- `app/actions/home-page.tsx` and `app/actions/document.tsx` render the route-owned starter UI
-- `app/actions/public/` contains the browser runtime entry and interactive prompt button
 - `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs
-- `app/router.ts` wires routes to route handlers and installs the standard Remix UI renderer used by actions
-- `app/entry.server.ts` is the Cloudflare Worker fetch handler
-- `app/assets.ts` resolves browser script and stylesheet URLs from the Pitlane Vite manifest
-- `vite.config.ts` composes Pitlane's Remix plugin with the Cloudflare Vite plugin
-- `cloudflare.config.ts` names the Worker and its environment bindings
+- `app/router.ts` wires routes to controllers and installs the standard Remix component renderer used by actions
+- Put top-level route actions in `app/actions/controller.tsx`; add `app/actions/<route-key>/controller.tsx` for nested route maps. `app/actions/controller.test.ts` is the root controller's router smoke test
+- `app/actions/document.tsx` renders the shared HTML shell (`<ImportMap>`, preloads, browser entry script) — keep and reuse across pages
+- `app/actions/public/entry.ts` boots the browser hydration runtime — keep it; put browser-hydrated components under `app/**/public/`
+- `app/actions/public/prompt-button.tsx` is a small starter `clientEntry` example (safe to delete once you replace the welcome page)
+- `app/actions/home-page.tsx`, `public/remix-wordmark.svg`, and `public/welcome-icons.svg` are the decorative welcome page — safe to replace or delete without reading
+- `app/assets.ts` owns the server-side asset pipeline used by the asset route and render middleware
 - Root `public/` contains static files served unchanged from the app root
 
-## Route Ownership
-
-- Start from `app/routes.ts` and map each route to the narrowest owner on disk.
-- Put top-level route actions in `app/actions/controller.tsx`.
-- Add `app/actions/<route-key>/controller.tsx` for nested route maps that need their own actions or middleware.
-- Keep route-owned page modules next to the route that owns them.
-- Move shared UI to `app/ui/`, not `app/actions/`.
-
-## Build-Out Notes
-
-- This starter intentionally begins small; add directories like `app/data/` and `test/` only when you need them.
-- Prefer putting code in the narrowest owner before introducing shared modules.
-- Avoid generic dumping-ground directories like `app/lib/` or `app/components/`.
+This starter intentionally begins small; add directories like `app/data/`, `app/middleware/`, `app/ui/`, and `test/` only when you need them.
