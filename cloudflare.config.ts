@@ -3,7 +3,7 @@ import { bindings, defineConfig } from "cf/config"
 export default defineConfig({
   worker: {
     name: "personal-website",
-    entrypoint: "./app/entry.server.tsx",
+    entrypoint: "./app/entry.server.ts",
     compatibilityDate: "2026-10-19",
     compatibilityFlags: ["nodejs_compat"],
     observability: {

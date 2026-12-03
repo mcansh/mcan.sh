@@ -287,7 +287,8 @@ test("manifest aliases serve existing icons and support conditional requests", a
     assert.equal(cached.body, null)
     assert.equal(cached.headers.get("ETag"), etag)
     assert.equal(cached.headers.get("Cache-Control"), first.headers.get("Cache-Control"))
-    assert.ok(cached.headers.has("Content-Security-Policy"))
+    assert.equal(cached.headers.get("Content-Security-Policy"), null)
+    assert.equal(cached.headers.get("X-Content-Type-Options"), "nosniff")
   }
   let stale = await router.fetch(
     new Request("https://mcan.sh/manifest.json", { headers: { "If-None-Match": '"stale"' } }),

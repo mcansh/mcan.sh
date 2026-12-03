@@ -1,8 +1,10 @@
 import { captureException, withSentry } from "@sentry/cloudflare"
 import type { InferEnv, UnwrapConfig } from "cf/config"
 import { ContentType } from "remix/headers/content-type"
+import { RequestContext } from "remix/router"
 
 import type cloudflareConfig from "../cloudflare.config.ts"
+import { contentSecurityPolicy } from "./middleware/csp.ts"
 import { applySecurityHeaders } from "./middleware/security-headers.ts"
 import { createApp } from "./router.tsx"
 import type { AppConfig } from "./utils/env.ts"
@@ -18,6 +20,7 @@ interface WorkerContext {
 }
 
 export function createWorker(config: AppConfig, app = createApp(config)) {
+  let csp = contentSecurityPolicy(config)
   return withSentry(
     () => ({
       dsn: config.SENTRY_DSN,
@@ -45,10 +48,8 @@ export function createWorker(config: AppConfig, app = createApp(config)) {
             captureException(error)
             console.error(error)
           }
-          return applySecurityHeaders(
-            new Response("Internal Server Error", { status: 500 }),
-            incoming,
-            config,
+          return csp(new RequestContext(incoming), async () =>
+            applySecurityHeaders(new Response("Internal Server Error", { status: 500 })),
           )
         }
       },

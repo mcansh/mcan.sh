@@ -3,7 +3,7 @@ import type { Handle, MixInput } from "remix/component"
 import { css, Fragment, Frame } from "remix/component"
 import { getContext } from "remix/middleware/async-context"
 
-import { getNonce } from "../../middleware/security-headers.ts"
+import { getNonce } from "../../middleware/csp.ts"
 import { routes } from "../../routes.ts"
 import { personUrl } from "../../utils/canonical-host.ts"
 import { getCloudinaryURL, getOpenGraphImageUrl } from "../../utils/cloudinary.ts"

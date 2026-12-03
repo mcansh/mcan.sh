@@ -26,7 +26,7 @@ function testManifest() {
         chunks: {
           server: {
             file: "ssr.js",
-            modules: ["app/entry.server.tsx"],
+            modules: ["app/entry.server.ts"],
             imports: [],
             dynamicImports: [],
             stylesheets: [],
