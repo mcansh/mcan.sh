@@ -1,40 +1,52 @@
 # mcan.sh Agent Guide
 
-This app was scaffolded with `remix new` and modified to work with [pitlane](https://pitlane.tools/). Use these conventions when continuing to build it out.
+This Remix 3 app runs on Cloudflare Workers through Pitlane. Start from the current owner of a behavior and keep changes in the narrowest module that owns it.
 
 ## Commands
 
 ```sh
-npm i
-npm run dev
-npm run build
-npm run preview
-npm run start
-npm test
-npm run typecheck
+nub install
+pnpm dev
+pnpm build
+pnpm preview
+pnpm start
+pnpm test
+pnpm test:browser
+pnpm typecheck
+pnpm lint
+pnpm format
 ```
 
-## Building Features
+## Remix documentation
 
-Refer to `./.agents/skills/remix/SKILL.md` for the full Remix mental model and how to find guides and API READMEs through `node_modules/remix/INDEX.md`.
+Read `./.agents/skills/remix/SKILL.md` for app work. Search `node_modules/remix/INDEX.md` by task or export, then read the linked guide and package README for the installed API contract.
 
-### Interactive Components
+## Runtime ownership
 
-- Wrap browser-hydrated components in `clientEntry(import.meta.url, Component)` inside `app/**/public/*.tsx` (props passed from SSR must be JSON-serializable).
-- A component's setup function runs once per instance and returns a render function. Store state in setup locals, mutate them, and call `handle.update()` to re-render; read changing props from `handle.props`.
-- Event handlers use `mix={on('click', async (event, signal) => ...)}`. The handler `signal` aborts automatically on re-entry or unmount — pass `{ signal }` to `fetch()` and check `if (signal.aborted) return`.
-- Schedule mount or post-commit browser work with `handle.queueTask((signal) => ...)`.
+- `app/routes.ts` defines the shared route and method contract. Generate URLs from this contract.
+- `app/actions/controller.tsx` maps the route contract to top-level actions. Keep route-owned response builders and page modules under `app/actions/`.
+- `app/actions/document.tsx` owns the shared HTML shell, import map, preloads, and browser entry script.
+- `app/actions/home-page/` owns the selectable homepage designs and their shared model.
+- `app/actions/public/` contains browser-reachable source, global styles, font configuration, and the hydration entry.
+- `app/router.tsx` owns middleware order, controller registration, static files, rendering, and the default 404 response.
+- `app/middleware/` owns request context and response policies. Keep independently configurable policies in separate named modules and register them in `app/router.tsx`.
+- `app/entry.server.ts` owns the Cloudflare Worker adapter, runtime bindings, Sentry integration, public-origin rewriting, and the plain-text 500 fallback.
+- `app/assets.ts` resolves browser scripts, stylesheets, and assets from the Pitlane Vite manifest.
+- `app/utils/` contains shared site-domain behavior such as canonical origins, Cloudinary URLs, and validated environment configuration.
+- `app/ui/` contains UI shared across route owners. Root `public/` contains files served unchanged from the app root.
 
-## Starter Layout
+## Change placement
 
-- `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs
-- `app/router.ts` wires routes to controllers and installs the standard Remix component renderer used by actions
-- Put top-level route actions in `app/actions/controller.tsx`; add `app/actions/<route-key>/controller.tsx` for nested route maps. `app/actions/controller.test.ts` is the root controller's router smoke test
-- `app/actions/document.tsx` renders the shared HTML shell (`<ImportMap>`, preloads, browser entry script) — keep and reuse across pages
-- `app/actions/public/entry.ts` boots the browser hydration runtime — keep it; put browser-hydrated components under `app/**/public/`
-- `app/actions/public/prompt-button.tsx` is a small starter `clientEntry` example (safe to delete once you replace the welcome page)
-- `app/actions/home-page.tsx`, `public/remix-wordmark.svg`, and `public/welcome-icons.svg` are the decorative welcome page — safe to replace or delete without reading
-- `app/assets.ts` owns the server-side asset pipeline used by the asset route and render middleware
-- Root `public/` contains static files served unchanged from the app root
+- Start with `app/routes.ts`, then follow the route into `app/actions/controller.tsx` and its narrowest route-owned module.
+- Keep browser-only code under a colocated `public/` directory. Keep secrets and trusted server logic outside browser-reachable modules.
+- Preserve middleware order. When response policy changes, cover ordinary routes, static assets, `304` revalidation, and the Worker error fallback.
+- Put shared UI in `app/ui/` after more than one route owner needs it. Avoid generic `app/lib/` and `app/components/` directories.
+- Update `vite.config.ts`, `cloudflare.config.ts`, and `app/assets.ts` together when an entrypoint or asset contract changes.
 
-This starter intentionally begins small; add directories like `app/data/`, `app/middleware/`, `app/ui/`, and `test/` only when you need them.
+## Verification
+
+- Run `pnpm test` for server, router, middleware, and tooling behavior.
+- Run `pnpm test:browser` for browser components or navigation changes.
+- Run `pnpm typecheck` after TypeScript or dependency changes.
+- Run `pnpm build` after entrypoint, asset, Vite, Cloudflare, or production-runtime changes.
+- Exercise the changed behavior through its real router, Worker, or browser entrypoint. A passing typecheck alone is insufficient.
