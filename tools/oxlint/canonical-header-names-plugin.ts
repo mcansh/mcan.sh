@@ -69,7 +69,9 @@ function quoteLike(raw: string | null, value: string): string {
   return `${quote}${escaped}${quote}`
 }
 
-function getStaticPropertyName(node: ESTree.ObjectProperty): string | null {
+function getStaticPropertyName(
+  node: ESTree.ObjectMethodProperty | ESTree.ObjectProperty,
+): string | null {
   if (node.computed) {
     return null
   }
@@ -127,7 +129,7 @@ function reportHeaderName(
 
 function checkHeadersInitObject(context: Context, node: ESTree.ObjectExpression): void {
   for (let property of node.properties) {
-    if (property.type !== "Property") {
+    if (property.type !== "Property" || property.method) {
       continue
     }
 
