@@ -2,6 +2,8 @@ import * as s from "remix/data-schema"
 
 const GITHUB_USER_AGENT = "personal-website (https://www.mcan.sh)"
 const CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
+const RATE_LIMIT_DEFAULT_SECONDS = 60
+const RATE_LIMIT_MAX_SECONDS = 60 * 60
 const GITHUB_API = "https://api.github.com/repos"
 
 type ProjectRole = "Remix Core Team" | "Author & maintainer"
@@ -163,12 +165,15 @@ async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoSt
       signal: requestSignal(client),
     })
     if (!response.ok) {
+      if (response.status === 403 || response.status === 429) {
+        await writeCache(repo, fallbackStats(repo), client, rateLimitSeconds(response))
+      }
       await response.body?.cancel()
       return fallbackStats(repo)
     }
     let parsed = s.parseSafe(githubRepoSchema, await response.json())
     if (!parsed.success) return fallbackStats(repo)
-    await writeCache(repo, parsed.value, client)
+    await writeCache(repo, parsed.value, client, CACHE_MAX_AGE_SECONDS)
     return parsed.value
   } catch {
     return fallbackStats(repo)
@@ -204,14 +209,49 @@ async function readCache(repo: FeaturedRepo, client: RepoClient): Promise<RepoSt
   }
 }
 
-async function writeCache(repo: FeaturedRepo, stats: RepoStats, client: RepoClient): Promise<void> {
+function rateLimitSeconds(response: Response): number {
+  let retryAfter = retryAfterSeconds(response.headers.get("Retry-After"))
+  if (retryAfter !== null) return retryAfter
+  let reset = resetSeconds(response.headers.get("X-Ratelimit-Reset"))
+  if (reset !== null) return reset
+  return RATE_LIMIT_DEFAULT_SECONDS
+}
+
+function retryAfterSeconds(header: string | null): number | null {
+  if (header === null) return null
+  let seconds = Number(header)
+  if (Number.isInteger(seconds) && seconds >= 0) return clampRateLimit(seconds)
+  let date = Date.parse(header)
+  if (Number.isNaN(date)) return null
+  return clampRateLimit(Math.ceil((date - Date.now()) / 1000))
+}
+
+function resetSeconds(header: string | null): number | null {
+  if (header === null) return null
+  let unix = Number(header)
+  if (!Number.isFinite(unix)) return null
+  return clampRateLimit(Math.ceil(unix - Date.now() / 1000))
+}
+
+function clampRateLimit(seconds: number): number {
+  if (seconds < 1) return RATE_LIMIT_DEFAULT_SECONDS
+  if (seconds > RATE_LIMIT_MAX_SECONDS) return RATE_LIMIT_MAX_SECONDS
+  return seconds
+}
+
+async function writeCache(
+  repo: FeaturedRepo,
+  stats: RepoStats,
+  client: RepoClient,
+  maxAgeSeconds: number,
+): Promise<void> {
   if (client.cache === null) return
   try {
     await client.cache.put(
       cacheRequest(repo),
       new Response(JSON.stringify(stats), {
         headers: {
-          "Cache-Control": `public, max-age=${CACHE_MAX_AGE_SECONDS}`,
+          "Cache-Control": `public, max-age=${maxAgeSeconds}`,
           "Content-Type": "application/json",
         },
       }),

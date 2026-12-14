@@ -122,8 +122,7 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
 
 test("GitHub errors, bad payloads, and timeouts use the built-in star counts and skip the cache", async () => {
   let cases: Array<(url: string, init: RequestInit | undefined) => Response | Promise<Response>> = [
-    () => new Response(null, { status: 403 }),
-    () => new Response(null, { status: 429 }),
+    () => new Response(null, { status: 500 }),
     () => new Response("not-json", { status: 200 }),
     () => Response.json({ description: "missing stars" }),
     () => Response.json({ description: 12, stargazers_count: 10 }),
@@ -158,6 +157,38 @@ test("GitHub errors, bad payloads, and timeouts use the built-in star counts and
       ["33,493 stars", "56,669 stars", "221 stars", "29 stars"],
     )
     assert.equal(entries.size, 0)
+  }
+})
+
+test("a rate limit is remembered until GitHub allows another request", async () => {
+  let calls = 0
+  let { client, entries } = createClient(() => {
+    calls += 1
+    return new Response(null, { status: 429, headers: { "Retry-After": "60" } })
+  })
+  let first = await loadFeaturedProjects(client)
+  let second = await loadFeaturedProjects(client)
+  assert.equal(calls, FEATURED_REPOS.length)
+  assert.deepEqual(
+    second.map((project) => project.stars),
+    first.map((project) => project.stars),
+  )
+  assert.equal(entries.size, FEATURED_REPOS.length)
+  for (let response of entries.values()) {
+    assert.equal(response.headers.get("Cache-Control"), "public, max-age=60")
+  }
+})
+
+test("an exhausted primary quota uses x-ratelimit-reset and caps the pause at one hour", async () => {
+  let reset = Math.floor(Date.now() / 1000) + 2 * 60 * 60
+  let { client, entries } = createClient(
+    () => new Response(null, { status: 403, headers: { "X-Ratelimit-Reset": String(reset) } }),
+  )
+  await loadFeaturedProjects(client)
+  let cached = [...entries.values()]
+  assert.equal(cached.length, FEATURED_REPOS.length)
+  for (let response of cached) {
+    assert.equal(response.headers.get("Cache-Control"), "public, max-age=3600")
   }
 })
 
