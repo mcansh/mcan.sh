@@ -2,7 +2,13 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { RepoClient } from "./featured-repos.ts"
-import { FEATURED_REPOS, formatStarCount, loadStats } from "./featured-repos.ts"
+import {
+  FEATURED_REPOS,
+  formatStarCount,
+  loadStats,
+  readCachedStats,
+  refreshMissing,
+} from "./featured-repos.ts"
 
 function loadAllStats(client: RepoClient) {
   return Promise.all(FEATURED_REPOS.map((repo) => loadStats(repo, client)))
@@ -193,6 +199,35 @@ test("one failed repository falls back without dropping the others", async () =>
     [7, 7, 221, 7],
   )
   assert.equal(entries.size, 3)
+})
+
+test("a cold read returns no count, and one shared refresh fills the cache", async () => {
+  let calls = 0
+  let gate = Promise.withResolvers<void>()
+  let { client } = createClient(async () => {
+    calls += 1
+    await gate.promise
+    return githubResponse("live", 9)
+  })
+  let repo = FEATURED_REPOS[0]
+  assert.ok(repo)
+  assert.equal(await readCachedStats(repo, client), null)
+  let first = refreshMissing(repo, client)
+  let second = refreshMissing(repo, client)
+  for (let attempt = 0; calls === 0 && attempt < 10; attempt += 1) await Promise.resolve()
+  assert.equal(calls, 1)
+  let settled = false
+  void first.then(() => {
+    settled = true
+  })
+  await Promise.resolve()
+  assert.equal(settled, false)
+  gate.resolve()
+  await first
+  await second
+  assert.equal((await readCachedStats(repo, client))?.stars, 9)
+  await refreshMissing(repo, client)
+  assert.equal(calls, 1)
 })
 
 test("a corrupt cache entry is ignored and replaced by a fresh GitHub response", async () => {

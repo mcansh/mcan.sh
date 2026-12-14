@@ -1,12 +1,14 @@
 import { createController } from "remix/router"
 
 import { routes } from "../routes.ts"
+import { defer } from "../utils/wait-until.ts"
 import { HomePage } from "./home-page.tsx"
 import {
   FEATURED_REPOS,
   formatStarCount,
-  loadStats,
   pageRepoClient,
+  readCachedStats,
+  refreshMissing,
 } from "./home-page/featured-repos.ts"
 import { createManifestResponse } from "./manifest.ts"
 import { ResumePage } from "./resume-page.tsx"
@@ -24,8 +26,11 @@ export default createController(routes, {
       if (!repo || context.headers.get("X-Remix-Frame") !== "true") {
         return new Response("Not Found", { status: 404 })
       }
-      let stats = await loadStats(repo, pageRepoClient(context.request.signal))
-      return context.render(<span>{formatStarCount(stats.stars)}</span>, {
+      let client = pageRepoClient(null)
+      let cached = await readCachedStats(repo, client)
+      if (cached === null) defer(refreshMissing(repo, client))
+      let stars = cached === null ? repo.fallbackStars : cached.stars
+      return context.render(<span>{formatStarCount(stars)}</span>, {
         headers: { "X-Robots-Tag": "noindex", Vary: "X-Remix-Frame" },
       })
     },

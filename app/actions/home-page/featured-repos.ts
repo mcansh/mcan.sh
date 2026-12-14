@@ -121,6 +121,29 @@ function fallbackStats(repo: FeaturedRepo): RepoStats {
   return { description: null, stars: repo.fallbackStars }
 }
 
+const refreshes = new Map<string, Promise<void>>()
+
+export function readCachedStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
+  return readCache(repo, client)
+}
+
+export function refreshMissing(repo: FeaturedRepo, client: RepoClient): Promise<void> {
+  let key = `${repo.owner}/${repo.repo}`
+  let current = refreshes.get(key)
+  if (current !== undefined) return current
+  let task: Promise<void>
+  task = loadStats(repo, client)
+    .then(
+      () => undefined,
+      () => undefined,
+    )
+    .finally(() => {
+      if (refreshes.get(key) === task) refreshes.delete(key)
+    })
+  refreshes.set(key, task)
+  return task
+}
+
 export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats> {
   let cached = await readCache(repo, client)
   if (cached !== null) return cached

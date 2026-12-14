@@ -8,6 +8,7 @@ import { createApp } from "./router.tsx"
 import type { AppConfig } from "./utils/env.ts"
 import { parseEnv } from "./utils/env.ts"
 import { applyPublicOrigin } from "./utils/public-origin.ts"
+import { withWaitUntil } from "./utils/wait-until.ts"
 
 type WorkerConfig = UnwrapConfig<UnwrapConfig<typeof cloudflareConfig>["worker"]>
 type WorkerBindings = InferEnv<WorkerConfig>
@@ -36,10 +37,12 @@ export function createWorker(config: AppConfig, app = createApp(config)) {
       },
     }),
     {
-      async fetch(request: Request, _bindings?: WorkerBindings, _context?: WorkerContext) {
+      async fetch(request: Request, _bindings?: WorkerBindings, context?: WorkerContext) {
         let incoming = applyPublicOrigin(request, config.PUBLIC_ORIGIN)
+        let handle = () => app.fetch(incoming)
         try {
-          return await app.fetch(incoming)
+          if (context === undefined) return await handle()
+          return await withWaitUntil((promise) => context.waitUntil(promise), handle)
         } catch (error) {
           if (!(incoming.signal.aborted && error === incoming.signal.reason)) {
             captureException(error)

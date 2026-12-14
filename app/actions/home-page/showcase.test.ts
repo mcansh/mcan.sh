@@ -65,36 +65,77 @@ test("the resume lists Remix and React Router with the existing projects", async
   assert.match(html, /Core team contributor across React Router and Remix/)
 })
 
-test("the homepage streams project cards before GitHub responds", { timeout: 5000 }, async (t) => {
+test("the homepage renders fallback stars while GitHub stays in waitUntil", async (t) => {
   stubEnv(t, "NODE_ENV", "development")
   let github = Promise.withResolvers<void>()
-  let requests = t.mock.method(globalThis, "fetch", async () => {
+  let urls: string[] = []
+  let completed = 0
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => {
+    urls.push(input instanceof Request ? input.url : input instanceof URL ? input.href : input)
     await github.promise
+    completed += 1
     return Response.json({ description: null, stargazers_count: 123456 })
   })
-
-  let response = await router.fetch("https://mcan.sh/")
-  assert.ok(response.body)
-  let reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
-  let first = ""
-  while (!first.includes("</main>")) {
-    let chunk = await reader.read()
-    assert.ok(!chunk.done)
-    first += chunk.value
+  let stored = new Map<string, Response>()
+  let memoryCache = {
+    async match(request: Request) {
+      return stored.get(request.url)?.clone()
+    },
+    async put(request: Request, response: Response) {
+      stored.set(request.url, response.clone())
+    },
   }
-  assert.match(first, /Featured Projects/)
-  assert.match(first, /33,493 stars/)
-  assert.match(first, /vite-plugin-svg-sprite/)
-  assert.doesNotMatch(first, /123,456 stars/)
+  let previousCaches = globalThis.caches
+  // SAFETY: the test installs the Worker default cache. The DOM CacheStorage type has no default.
+  globalThis.caches = { default: memoryCache } as CacheStorage & { default: typeof memoryCache }
+  t.after(() => {
+    globalThis.caches = previousCaches
+  })
+  let pending: Promise<unknown>[] = []
+  let { createWorker } = await import("../../entry.server.tsx")
+  let { parseEnv } = await import("../../utils/env.ts")
+  let worker = createWorker(
+    parseEnv({ CLOUDINARY_CLOUD_NAME: "website-test" }, "development"),
+    router,
+  )
+  let response = await worker.fetch(new Request("https://mcan.sh/"), undefined, {
+    waitUntil(promise: Promise<unknown>) {
+      pending.push(promise)
+    },
+    passThroughOnException() {},
+  })
+  assert.equal(response.status, 200)
+  let html = await Promise.race([
+    response.text(),
+    new Promise<string>((_resolve, reject) => {
+      setTimeout(() => reject(new Error("homepage waited on GitHub")), 1_000)
+    }),
+  ])
+  assert.match(html, /Featured Projects/)
+  assert.match(html, /33,493 stars/)
+  assert.match(html, /56,669 stars/)
+  assert.match(html, /221 stars/)
+  assert.match(html, /29 stars/)
+  assert.doesNotMatch(html, /123,456 stars/)
+  assert.deepEqual(urls, [
+    "https://api.github.com/repos/remix-run/remix",
+    "https://api.github.com/repos/remix-run/react-router",
+    "https://api.github.com/repos/mcansh/remix-fastify",
+    "https://api.github.com/repos/mcansh/vite-plugin-svg-sprite",
+  ])
+  assert.equal(completed, 0)
+  assert.ok(pending.length >= urls.length)
   github.resolve()
-  let updates = ""
-  for (;;) {
-    let chunk = await reader.read()
-    if (chunk.done) break
-    updates += chunk.value
-  }
-  assert.equal(requests.mock.callCount(), 4)
-  assert.equal(updates.match(/123,456 stars/g)?.length, 4)
+  await Promise.all(pending)
+  assert.equal(completed, urls.length)
+  let warm = await worker.fetch(new Request("https://mcan.sh/"), undefined, {
+    waitUntil() {},
+    passThroughOnException() {},
+  })
+  let warmHtml = await warm.text()
+  assert.match(warmHtml, /123,456 stars/)
+  assert.equal(urls.length, 4)
+  assert.equal(completed, 4)
 })
 
 test("star frames only serve featured repositories and reject direct navigation", async () => {
