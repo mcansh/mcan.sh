@@ -19,7 +19,7 @@ async function htmlFor(url: string): Promise<string> {
 test("old design and font links open the same homepage", async () => {
   let html = await htmlFor("https://mcan.sh/?design=1&font=2")
   assert.match(html, /Featured Projects/)
-  assert.match(html, /family=Inter:/)
+  assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/)
   assert.doesNotMatch(html, /design-font-picker|\/preview/)
 })
 

@@ -363,24 +363,12 @@ test("well-known avatar forwards transformations, cancellation, and the image re
   }
 })
 
-test("the homepage and resume preconnect to Google Fonts and load only Inter", async () => {
+test("the homepage and resume use the local stylesheet without Google Fonts", async () => {
   for (let path of ["/", "/resume"]) {
     let response = await router.fetch(`https://mcan.sh${path}`)
     let html = await response.text()
-    assert.match(html, /<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com" \/>/)
-    assert.match(
-      html,
-      /<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin="anonymous" \/>/,
-    )
-    assert.deepEqual(googleFontStylesheets(html), [
-      "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap",
-    ])
+    assert.match(html, /<link rel="stylesheet" href="\/test-global\.css"/)
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/)
     assert.doesNotMatch(html, /design-font-picker|data-picker-fonts/)
   }
 })
-
-function googleFontStylesheets(html: string): string[] {
-  return [
-    ...html.matchAll(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/g),
-  ].map((match) => match[1])
-}

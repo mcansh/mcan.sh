@@ -61,8 +61,8 @@ test("router protects documents, static files, and missing routes", async () => 
     if (!script.includes('type="application/json"'))
       assert.ok(script.includes(`nonce="${nonce}"`), script)
   }
-  assert.match(csp, /style-src 'self' 'unsafe-inline' https:\/\/fonts\.googleapis\.com/)
-  assert.match(csp, /font-src 'self' https:\/\/fonts\.gstatic\.com/)
+  assert.match(csp, /style-src 'self' 'unsafe-inline'(?:;|$)/)
+  assert.match(csp, /font-src 'self'(?:;|$)/)
   assert.match(csp, /https:\/\/res\.cloudinary\.com\/security-test\/image\/upload\//)
   assert.match(html, /data-rmx-style/)
   let entryMatch = html.match(/<script[^>]+src="([^"]+)"/i)

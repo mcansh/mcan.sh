@@ -19,6 +19,7 @@
     "lint": "oxlint --fix"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@mcansh/http-helmet": "^0.13.2",
     "@octokit/core": "^7.0.8",
     "@octokit/request-error": "^7.1.2",

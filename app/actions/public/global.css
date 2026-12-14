@@ -1,6 +1,7 @@
 @layer base, rmx, app;
 
 @import "./reset.css" layer(base);
+@import "@fontsource-variable/schibsted-grotesk";
 
 @layer base {
   h1,
@@ -26,7 +27,7 @@
 
 @layer app {
   body {
-    font-family: Inter, sans-serif;
+    font-family: "Schibsted Grotesk Variable", sans-serif;
   }
 
   :root {

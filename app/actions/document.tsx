@@ -140,13 +140,6 @@ export function Document(handle: Handle<DocumentProps>) {
         {scriptEntry.preloads.map((href) => (
           <link key={href} nonce={nonce} rel="modulepreload" href={href} />
         ))}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
-        />
       </head>
       <body>
         {children}

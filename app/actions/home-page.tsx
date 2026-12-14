@@ -242,6 +242,7 @@ export function HomePage() {
                 <p
                   mix={css({
                     marginTop: "0.5rem",
+                    maxWidth: "56ch",
                     fontSize: "var(--text-base)",
                     lineHeight: "var(--text-base--line-height)",
                     textWrap: "pretty",

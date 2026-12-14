@@ -50,8 +50,8 @@ export function applySecurityHeaders(
       ...(config.SENTRY_DSN ? [new URL(config.SENTRY_DSN).origin] : []),
     ],
     "manifest-src": ["'self'"],
-    "font-src": ["'self'", "https://fonts.gstatic.com"],
-    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+    "font-src": ["'self'"],
+    "style-src": ["'self'", "'unsafe-inline'"],
     "upgrade-insecure-requests": config.mode === "production" && !isLocalhost,
   }
   if (config.SENTRY_REPORT_URL) {
