@@ -2,8 +2,6 @@ import { captureException, init } from "@sentry/browser"
 import { revalidate } from "pitlane/vite-plugin-remix/hmr"
 import { run } from "remix/component"
 
-import { installPickerFontLoader } from "./picker-fonts.ts"
-
 const dsn = import.meta.env.SENTRY_DSN
 
 init({
@@ -18,8 +16,6 @@ init({
     urlQueryParams: false,
   },
 })
-
-installPickerFontLoader()
 
 const app = run({
   async loadModule(moduleUrl, exportName) {

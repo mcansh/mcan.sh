@@ -39,6 +39,8 @@ Frontend Web Developer · May 2016–July 2021
 
 ## Selected Projects
 
+- **[Remix](https://github.com/remix-run/remix):** Built the flat-routes convention, @remix-run/testing, nightly releases and deployment adapters.
+- **[React Router](https://github.com/remix-run/react-router):** Core team contributor across React Router and Remix.
 - **[Remix / React Router Fastify](https://github.com/mcansh/remix-fastify):** Fastify server adapter and Vite development plugin for serving Remix and React Router applications.
 - **[vite-plugin-svg-sprite](https://github.com/mcansh/vite-plugin-svg-sprite):** Vite plugin that combines imported SVG files into a cacheable sprite sheet.
 
