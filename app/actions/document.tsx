@@ -9,7 +9,6 @@ import { scriptEntry, stylesheetHref } from "../assets.ts"
 import { getNonce } from "../middleware/security-headers.ts"
 import { routes } from "../routes.ts"
 import { getCanonicalHref, getSeo } from "../utils/public-origin.ts"
-import { bodyFontStylesheetUrl, fontConfigAt } from "./public/fonts.ts"
 
 export interface DocumentProps {
   children?: RemixNode
@@ -20,7 +19,6 @@ export interface DocumentProps {
   ogType?: Seo.OpenGraph["type"]
   robots?: string
   mix?: MixInput<HTMLElement>
-  fontIndex: number
 }
 
 export type PersonSchema = {
@@ -111,66 +109,51 @@ export function Document(handle: Handle<DocumentProps>) {
     ogType = "website",
     robots,
     mix,
-    fontIndex,
   } = handle.props
-  return () => {
-    let [, fontFamily] = fontConfigAt(fontIndex)
-    let fontUrl = bodyFontStylesheetUrl(fontFamily)
+  return () => (
+    <html lang="en" mix={mix}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="manifest" href={routes.manifest.href({ ext: "webmanifest" })} />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preload" href={stylesheetHref} as="style" />
+        <link rel="stylesheet" href={stylesheetHref} />
+        <Seo.Meta
+          title={title}
+          description={description}
+          canonical={canonicalUrl}
+          site={seo.site}
+          og={{
+            type: ogType,
+            image: ogImage,
+            imageAlt: "Logan McAnsh",
+            imageWidth: 1200,
+            imageHeight: 630,
+          }}
+          robots={robots}
+        />
+        {head}
+        <ImportMap nonce={nonce} value={scriptEntry.importMap} />
+        {scriptEntry.preloads.map((href) => (
+          <link key={href} nonce={nonce} rel="modulepreload" href={href} />
+        ))}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-    return (
-      <html lang="en" mix={mix}>
-        <head>
-          <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta name="color-scheme" content="light dark" />
-          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-          <link rel="manifest" href={routes.manifest.href({ ext: "webmanifest" })} />
-          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-          <link rel="preload" href={stylesheetHref} as="style" />
-          <link rel="stylesheet" href={stylesheetHref} />
-          <Seo.Meta
-            title={title}
-            description={description}
-            canonical={canonicalUrl}
-            site={seo.site}
-            og={{
-              type: ogType,
-              image: ogImage,
-              imageAlt: "Logan McAnsh",
-              imageWidth: 1200,
-              imageHeight: 630,
-            }}
-            robots={robots}
-          />
-          {head}
-          <ImportMap nonce={nonce} value={scriptEntry.importMap} />
-          {scriptEntry.preloads.map((href) => (
-            <link key={href} nonce={nonce} rel="modulepreload" href={href} />
-          ))}
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-          <link rel="stylesheet" href={fontUrl} />
-          <style
-            key="fonts"
-            data-rmx-key="fonts"
-            innerHTML={unsafeHTML(`
-              :root {
-                --font-sans: ${fontFamily};
-              }
-              body {
-                font-family: var(--font-sans);
-              }
-            `)}
-          />
-        </head>
-        <body>
-          {children}
-          <script nonce={nonce} type="module" src={scriptEntry.href} />
-        </body>
-      </html>
-    )
-  }
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+        />
+      </head>
+      <body>
+        {children}
+        <script nonce={nonce} type="module" src={scriptEntry.href} />
+      </body>
+    </html>
+  )
 }
 
 function readAppDisplayName(value: string): string {

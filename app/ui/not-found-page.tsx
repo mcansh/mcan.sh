@@ -28,7 +28,6 @@ export function NotFoundPage() {
       title="Page not found"
       description="This page couldn't be found. Head back to Logan McAnsh's homepage."
       ogImage={getOpenGraphImageUrl(env.CLOUDINARY_CLOUD_NAME)}
-      fontIndex={0}
       robots={seo.robotsTag({ index: false })}
       mix={css({
         "&, body": {

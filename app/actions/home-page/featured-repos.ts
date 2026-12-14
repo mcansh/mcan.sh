@@ -91,10 +91,6 @@ export const FEATURED_REPOS = [
   },
 ] as const satisfies readonly FeaturedRepo[]
 
-export function fallbackFeaturedProjects(): readonly FeaturedProject[] {
-  return FEATURED_REPOS.map((repo) => present(repo, fallbackStats(repo)))
-}
-
 export function pageRepoClient(signal: AbortSignal | null): RepoClient {
   if (process.env.NODE_ENV === "test") {
     return {

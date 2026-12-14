@@ -79,10 +79,10 @@ test("router protects documents, static files, and missing routes", async () => 
     assertPolicy(response)
     await response.body?.cancel()
   }
-  let second = await router.fetch("https://mcan.sh/?font=5&design=4")
+  let second = await router.fetch("https://mcan.sh/")
   assertPolicy(second)
   assert.notEqual(second.headers.get("Content-Security-Policy"), csp)
-  assert.match(await second.text(), /Space\+Grotesk/)
+  await second.body?.cancel()
 })
 
 test("preserves immutable redirects, cookies, cache metadata, bodies, and error status", async () => {

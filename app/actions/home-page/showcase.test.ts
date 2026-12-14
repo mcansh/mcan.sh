@@ -14,22 +14,11 @@ async function htmlFor(url: string): Promise<string> {
   return response.text()
 }
 
-test("the homepage defaults to Showcase and the switcher shows that design", async () => {
-  let html = await htmlFor("https://mcan.sh/")
-  assert.match(html, /Showcase \(3\/4\)/)
-  assert.match(html, /\/preview\?design=3&amp;font=1/)
-  assert.match(html, /aria-current="true"/)
-  assert.doesNotMatch(html, /Minimal \(1\/4\)/)
-
-  let minimal = await htmlFor("https://mcan.sh/?design=1")
-  assert.match(minimal, /Minimal \(1\/4\)/)
-  assert.doesNotMatch(minimal, /Featured Projects/)
-
-  let blank = await htmlFor("https://mcan.sh/?design=")
-  assert.match(blank, /Minimal \(1\/4\)/)
-
-  let explicit = await htmlFor("https://mcan.sh/?design=3")
-  assert.match(explicit, /Showcase \(3\/4\)/)
+test("old design and font links open the same homepage", async () => {
+  let html = await htmlFor("https://mcan.sh/?design=1&font=2")
+  assert.match(html, /Featured Projects/)
+  assert.match(html, /family=Inter:/)
+  assert.doesNotMatch(html, /design-font-picker|\/preview/)
 })
 
 test("Showcase lists the four featured repositories with fallback stars when GitHub is unavailable", async () => {

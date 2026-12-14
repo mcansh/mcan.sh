@@ -4,9 +4,7 @@ This is my [website](https://www.mcan.sh). It's pretty simple.
 
 ## Homepage
 
-Opening the site with no `design` parameter shows the Showcase layout. `?design=1` through `?design=4` still select each layout, and the on-page design and font switcher keeps working.
-
-Showcase lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. The Worker reads each repository's description and star count from the public GitHub API, stores that result in the Workers Cache API for 24 hours, and renders a built-in star count if GitHub does not respond. A rate limit is remembered for the Retry-After or reset window, up to one hour. Each card shows a hand-written summary.
+The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. The Worker reads each repository's description and star count from the public GitHub API, stores that result in the Workers Cache API for 24 hours, and renders a built-in star count if GitHub does not respond. A rate limit is remembered for the Retry-After or reset window, up to one hour. Each card shows a hand-written summary.
 
 ## Running Locally
 

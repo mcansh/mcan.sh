@@ -62,7 +62,6 @@ export function ResumePage() {
       description={RESUME_DESCRIPTION}
       ogImage={ogImage}
       ogType="profile"
-      fontIndex={0}
       mix={resumeStyle}
       head={jsonLd(
         createProfilePageJsonLd(
