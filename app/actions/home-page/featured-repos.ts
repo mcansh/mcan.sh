@@ -1,10 +1,12 @@
+import { Octokit } from "@octokit/core"
+import { RequestError } from "@octokit/request-error"
 import * as s from "remix/data-schema"
 
 const GITHUB_USER_AGENT = "personal-website (https://www.mcan.sh)"
 const CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
 const RATE_LIMIT_DEFAULT_SECONDS = 60
 const RATE_LIMIT_MAX_SECONDS = 60 * 60
-const GITHUB_API = "https://api.github.com/repos"
+const github = new Octokit({ userAgent: GITHUB_USER_AGENT })
 
 type ProjectRole = "Remix Core Team" | "Author & maintainer"
 
@@ -32,15 +34,6 @@ export type RepoClient = {
 type RepoStats = {
   description: string | null
   stars: number
-}
-
-export type FeaturedProject = {
-  name: string
-  role: ProjectRole
-  blurb: string
-  stars: number
-  starsLabel: string
-  href: string
 }
 
 const githubRepoSchema = s
@@ -108,12 +101,6 @@ export function pageRepoClient(signal: AbortSignal | null): RepoClient {
   }
 }
 
-export async function loadFeaturedProjects(
-  client: RepoClient,
-): Promise<readonly FeaturedProject[]> {
-  return Promise.all(FEATURED_REPOS.map((repo) => loadProject(repo, client)))
-}
-
 function workerCache(): ResponseCache | null {
   try {
     // SAFETY: Cloudflare Workers exposes caches.default. The DOM CacheStorage type only has open().
@@ -125,18 +112,7 @@ function workerCache(): ResponseCache | null {
   }
 }
 
-function present(repo: FeaturedRepo, stats: RepoStats): FeaturedProject {
-  return {
-    name: repo.name,
-    role: repo.role,
-    blurb: repo.blurb,
-    stars: stats.stars,
-    starsLabel: formatStarCount(stats.stars),
-    href: `https://github.com/${repo.owner}/${repo.repo}`,
-  }
-}
-
-function formatStarCount(stars: number): string {
+export function formatStarCount(stars: number): string {
   let label = stars === 1 ? "star" : "stars"
   return `${stars.toLocaleString("en-US")} ${label}`
 }
@@ -145,39 +121,32 @@ function fallbackStats(repo: FeaturedRepo): RepoStats {
   return { description: null, stars: repo.fallbackStars }
 }
 
-async function loadProject(repo: FeaturedRepo, client: RepoClient): Promise<FeaturedProject> {
-  return present(repo, await loadStats(repo, client))
-}
-
-async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats> {
+export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats> {
   let cached = await readCache(repo, client)
   if (cached !== null) return cached
   try {
-    let response = await client.fetch(githubUrl(repo), {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": GITHUB_USER_AGENT,
-      },
-      signal: requestSignal(client),
+    let { data } = await github.request("GET /repos/{owner}/{repo}", {
+      owner: repo.owner,
+      repo: repo.repo,
+      headers: { Accept: "application/vnd.github+json" },
+      request: { fetch: client.fetch, signal: requestSignal(client) },
     })
-    if (!response.ok) {
-      if (response.status === 403 || response.status === 429) {
-        await writeCache(repo, fallbackStats(repo), client, rateLimitSeconds(response))
-      }
-      await response.body?.cancel()
-      return fallbackStats(repo)
-    }
-    let parsed = s.parseSafe(githubRepoSchema, await response.json())
+    let parsed = s.parseSafe(githubRepoSchema, data)
     if (!parsed.success) return fallbackStats(repo)
     await writeCache(repo, parsed.value, client, CACHE_MAX_AGE_SECONDS)
     return parsed.value
-  } catch {
-    return fallbackStats(repo)
+  } catch (error) {
+    let fallback = fallbackStats(repo)
+    if (error instanceof RequestError && (error.status === 403 || error.status === 429)) {
+      let headers = error.response?.headers
+      let seconds = rateLimitSeconds(
+        headers?.["retry-after"]?.toString(),
+        headers?.["x-ratelimit-reset"]?.toString(),
+      )
+      await writeCache(repo, fallback, client, seconds)
+    }
+    return fallback
   }
-}
-
-function githubUrl(repo: FeaturedRepo): string {
-  return `${GITHUB_API}/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}`
 }
 
 function cacheRequest(repo: FeaturedRepo): Request {
@@ -205,16 +174,16 @@ async function readCache(repo: FeaturedRepo, client: RepoClient): Promise<RepoSt
   }
 }
 
-function rateLimitSeconds(response: Response): number {
-  let retryAfter = retryAfterSeconds(response.headers.get("Retry-After"))
+function rateLimitSeconds(retry: string | undefined, resetAt: string | undefined): number {
+  let retryAfter = retryAfterSeconds(retry)
   if (retryAfter !== null) return retryAfter
-  let reset = resetSeconds(response.headers.get("X-Ratelimit-Reset"))
+  let reset = resetSeconds(resetAt)
   if (reset !== null) return reset
   return RATE_LIMIT_DEFAULT_SECONDS
 }
 
-function retryAfterSeconds(header: string | null): number | null {
-  if (header === null) return null
+function retryAfterSeconds(header: string | undefined): number | null {
+  if (header === undefined) return null
   let seconds = Number(header)
   if (Number.isInteger(seconds) && seconds >= 0) return clampRateLimit(seconds)
   let date = Date.parse(header)
@@ -222,8 +191,8 @@ function retryAfterSeconds(header: string | null): number | null {
   return clampRateLimit(Math.ceil((date - Date.now()) / 1000))
 }
 
-function resetSeconds(header: string | null): number | null {
-  if (header === null) return null
+function resetSeconds(header: string | undefined): number | null {
+  if (header === undefined) return null
   let unix = Number(header)
   if (!Number.isFinite(unix)) return null
   return clampRateLimit(Math.ceil(unix - Date.now() / 1000))

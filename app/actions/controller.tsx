@@ -2,7 +2,12 @@ import { createController } from "remix/router"
 
 import { routes } from "../routes.ts"
 import { HomePage } from "./home-page.tsx"
-import { loadFeaturedProjects, pageRepoClient } from "./home-page/featured-repos.ts"
+import {
+  FEATURED_REPOS,
+  formatStarCount,
+  loadStats,
+  pageRepoClient,
+} from "./home-page/featured-repos.ts"
 import { createManifestResponse } from "./manifest.ts"
 import { ResumePage } from "./resume-page.tsx"
 import { createSitemapResponse } from "./sitemap.ts"
@@ -10,9 +15,19 @@ import { createWellKnownResponse } from "./well-known.ts"
 
 export default createController(routes, {
   actions: {
-    async home(context) {
-      let projects = await loadFeaturedProjects(pageRepoClient(context.request.signal))
-      return context.render(<HomePage projects={projects} />)
+    home(context) {
+      return context.render(<HomePage />)
+    },
+
+    async stars(context) {
+      let repo = FEATURED_REPOS.find((item) => item.repo === context.params.repo)
+      if (!repo || context.headers.get("X-Remix-Frame") !== "true") {
+        return new Response("Not Found", { status: 404 })
+      }
+      let stats = await loadStats(repo, pageRepoClient(context.request.signal))
+      return context.render(<span>{formatStarCount(stats.stars)}</span>, {
+        headers: { "X-Robots-Tag": "noindex", Vary: "X-Remix-Frame" },
+      })
     },
 
     manifest(context) {

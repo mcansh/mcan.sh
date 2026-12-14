@@ -1,5 +1,4 @@
-import type { Handle } from "remix/component"
-import { css, Fragment } from "remix/component"
+import { css, Fragment, Frame } from "remix/component"
 import { getContext } from "remix/middleware/async-context"
 
 import { getNonce } from "../middleware/security-headers.ts"
@@ -8,7 +7,7 @@ import { personUrl } from "../utils/canonical-host.ts"
 import { getMugshotURL, getOpenGraphImageUrl } from "../utils/cloudinary.ts"
 import { getSeo } from "../utils/public-origin.ts"
 import { createPersonJsonLd, Document, jsonLd } from "./document.tsx"
-import type { FeaturedProject } from "./home-page/featured-repos.ts"
+import { FEATURED_REPOS, formatStarCount } from "./home-page/featured-repos.ts"
 
 const footerLink = css({
   fontSize: "var(--text-sm)",
@@ -38,7 +37,7 @@ const homeStyle = css({
   },
 })
 
-export function HomePage(handle: Handle<{ projects: readonly FeaturedProject[] }>) {
+export function HomePage() {
   let { request, config } = getContext()
   let nonce = getNonce()
   let seo = getSeo(request)
@@ -287,7 +286,7 @@ export function HomePage(handle: Handle<{ projects: readonly FeaturedProject[] }
               },
             })}
           >
-            {handle.props.projects.map((project) => (
+            {FEATURED_REPOS.map((project) => (
               <article
                 key={project.name}
                 mix={css({
@@ -359,10 +358,13 @@ export function HomePage(handle: Handle<{ projects: readonly FeaturedProject[] }
                     },
                   })}
                 >
-                  {project.starsLabel}
+                  <Frame
+                    src={routes.stars.href({ repo: project.repo })}
+                    fallback={formatStarCount(project.fallbackStars)}
+                  />
                 </p>
                 <a
-                  href={project.href}
+                  href={`https://github.com/${project.owner}/${project.repo}`}
                   mix={css({
                     display: "inline-flex",
                     alignItems: "center",

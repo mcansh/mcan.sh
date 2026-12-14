@@ -2,7 +2,11 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { RepoClient } from "./featured-repos.ts"
-import { FEATURED_REPOS, loadFeaturedProjects } from "./featured-repos.ts"
+import { FEATURED_REPOS, formatStarCount, loadStats } from "./featured-repos.ts"
+
+function loadAllStats(client: RepoClient) {
+  return Promise.all(FEATURED_REPOS.map((repo) => loadStats(repo, client)))
+}
 
 type RecordedCall = {
   url: string
@@ -74,31 +78,17 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
     return githubResponse(`${repo} description`, stars ?? 0)
   })
 
-  let first = await loadFeaturedProjects(client)
+  let first = await loadAllStats(client)
   assert.deepEqual(
-    first.map((project) => project.name),
-    ["Remix", "React Router", "remix-fastify", "vite-plugin-svg-sprite"],
-  )
-  assert.deepEqual(
-    first.map((project) => [project.name, project.stars, project.starsLabel, project.href]),
-    [
-      ["Remix", 101, "101 stars", "https://github.com/remix-run/remix"],
-      ["React Router", 202, "202 stars", "https://github.com/remix-run/react-router"],
-      ["remix-fastify", 303, "303 stars", "https://github.com/mcansh/remix-fastify"],
-      [
-        "vite-plugin-svg-sprite",
-        404,
-        "404 stars",
-        "https://github.com/mcansh/vite-plugin-svg-sprite",
-      ],
-    ],
+    first.map((stats) => stats.stars),
+    [...starsByRepo.values()],
   )
   assert.deepEqual(
     calls.map((call) => call.url),
     [...starsByRepo.keys()].map((repo) => `https://api.github.com/repos/${repo}`),
   )
   for (let call of calls) {
-    assert.equal(call.userAgent, "personal-website (https://www.mcan.sh)")
+    assert.ok(call.userAgent?.startsWith("personal-website (https://www.mcan.sh)"))
     assert.equal(call.accept, "application/vnd.github+json")
   }
   assert.equal(entries.size, 4)
@@ -112,7 +102,7 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
   }
 
   let fetchCalls = calls.length
-  let second = await loadFeaturedProjects(client)
+  let second = await loadAllStats(client)
   assert.equal(calls.length, fetchCalls)
   assert.deepEqual(
     second.map((project) => project.stars),
@@ -147,13 +137,13 @@ test("GitHub errors, bad payloads, and timeouts use the built-in star counts and
 
   for (let respond of cases) {
     let { client, entries } = createClient(respond, 30)
-    let projects = await loadFeaturedProjects(client)
+    let projects = await loadAllStats(client)
     assert.deepEqual(
       projects.map((project) => project.stars),
       FEATURED_REPOS.map((repo) => repo.fallbackStars),
     )
     assert.deepEqual(
-      projects.map((project) => project.starsLabel),
+      projects.map((project) => formatStarCount(project.stars)),
       ["33,493 stars", "56,669 stars", "221 stars", "29 stars"],
     )
     assert.equal(entries.size, 0)
@@ -166,8 +156,8 @@ test("a rate limit is remembered until GitHub allows another request", async () 
     calls += 1
     return new Response(null, { status: 429, headers: { "Retry-After": "60" } })
   })
-  let first = await loadFeaturedProjects(client)
-  let second = await loadFeaturedProjects(client)
+  let first = await loadAllStats(client)
+  let second = await loadAllStats(client)
   assert.equal(calls, FEATURED_REPOS.length)
   assert.deepEqual(
     second.map((project) => project.stars),
@@ -184,7 +174,7 @@ test("an exhausted primary quota uses x-ratelimit-reset and caps the pause at on
   let { client, entries } = createClient(
     () => new Response(null, { status: 403, headers: { "X-Ratelimit-Reset": String(reset) } }),
   )
-  await loadFeaturedProjects(client)
+  await loadAllStats(client)
   let cached = [...entries.values()]
   assert.equal(cached.length, FEATURED_REPOS.length)
   for (let response of cached) {
@@ -197,15 +187,10 @@ test("one failed repository falls back without dropping the others", async () =>
     if (url.endsWith("/remix-fastify")) return new Response(null, { status: 500 })
     return githubResponse("ok", 7)
   })
-  let projects = await loadFeaturedProjects(client)
+  let projects = await loadAllStats(client)
   assert.deepEqual(
-    projects.map((project) => [project.name, project.stars]),
-    [
-      ["Remix", 7],
-      ["React Router", 7],
-      ["remix-fastify", 221],
-      ["vite-plugin-svg-sprite", 7],
-    ],
+    projects.map((stats) => stats.stars),
+    [7, 7, 221, 7],
   )
   assert.equal(entries.size, 3)
 })
@@ -223,7 +208,7 @@ test("a corrupt cache entry is ignored and replaced by a fresh GitHub response",
     }
     return match(request)
   }
-  let projects = await loadFeaturedProjects(client)
+  let projects = await loadAllStats(client)
   assert.equal(projects[0]?.stars, 8)
   let bodies = await Promise.all(
     [...entries.values()].map(async (response) => response.clone().json()),

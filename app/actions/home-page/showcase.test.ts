@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
+import { stubEnv } from "../../../test/env.ts"
+
 process.env.CLOUDINARY_CLOUD_NAME = "website-test"
 delete process.env.SENTRY_REPORT_URL
 delete process.env.SENTRY_DSN
@@ -61,4 +63,47 @@ test("the resume lists Remix and React Router with the existing projects", async
   assert.match(html, /href="https:\/\/github\.com\/mcansh\/vite-plugin-svg-sprite"/)
   assert.match(html, /flat-routes convention/)
   assert.match(html, /Core team contributor across React Router and Remix/)
+})
+
+test("the homepage streams project cards before GitHub responds", { timeout: 5000 }, async (t) => {
+  stubEnv(t, "NODE_ENV", "development")
+  let github = Promise.withResolvers<void>()
+  let requests = t.mock.method(globalThis, "fetch", async () => {
+    await github.promise
+    return Response.json({ description: null, stargazers_count: 123456 })
+  })
+
+  let response = await router.fetch("https://mcan.sh/")
+  assert.ok(response.body)
+  let reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let first = ""
+  while (!first.includes("</main>")) {
+    let chunk = await reader.read()
+    assert.ok(!chunk.done)
+    first += chunk.value
+  }
+  assert.match(first, /Featured Projects/)
+  assert.match(first, /33,493 stars/)
+  assert.match(first, /vite-plugin-svg-sprite/)
+  assert.doesNotMatch(first, /123,456 stars/)
+  github.resolve()
+  let updates = ""
+  for (;;) {
+    let chunk = await reader.read()
+    if (chunk.done) break
+    updates += chunk.value
+  }
+  assert.equal(requests.mock.callCount(), 4)
+  assert.equal(updates.match(/123,456 stars/g)?.length, 4)
+})
+
+test("star frames only serve featured repositories and reject direct navigation", async () => {
+  let unknown = await router.fetch(
+    new Request("https://mcan.sh/stars/unknown", {
+      headers: { "X-Remix-Frame": "true" },
+    }),
+  )
+  assert.equal(unknown.status, 404)
+  let direct = await router.fetch("https://mcan.sh/stars/remix")
+  assert.equal(direct.status, 404)
 })

@@ -4,7 +4,7 @@ This is my [website](https://www.mcan.sh). It's pretty simple.
 
 ## Homepage
 
-The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. The Worker reads each repository's description and star count from the public GitHub API, stores that result in the Workers Cache API for 24 hours, and renders a built-in star count if GitHub does not respond. A rate limit is remembered for the Retry-After or reset window, up to one hour. Each card shows a hand-written summary.
+The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. Each card shows a built-in star count immediately. A Remix frame streams the updated count as soon as that repository responds. The Worker uses Octokit to read public GitHub data and caches successful responses for 24 hours in the Workers Cache API. If GitHub is unavailable, the built-in count stays visible. A rate limit is remembered for the Retry-After or reset window, up to one hour. Each card shows a hand-written summary.
 
 ## Running Locally
 
