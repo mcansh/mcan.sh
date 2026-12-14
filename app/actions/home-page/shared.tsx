@@ -15,6 +15,7 @@ import {
   fontConfigAt,
   pickerPreviewStylesheetUrl,
 } from "../public/fonts.ts"
+import type { FeaturedProject } from "./featured-repos.ts"
 
 export type HomePageProps = {
   me: {
@@ -26,6 +27,7 @@ export type HomePageProps = {
   }
   designIndex: number
   fontIndex: number
+  featuredProjects?: readonly FeaturedProject[]
 }
 
 export function previewHref(design: number, font: number): string {
@@ -333,6 +335,14 @@ const DESIGN_CONFIGS = [
 ] as const satisfies readonly [displayName: string, description: string][]
 
 export const DESIGN_OPTIONS = DESIGN_CONFIGS.length
+
+function designIndex(name: (typeof DESIGN_CONFIGS)[number][0]): number {
+  let index = DESIGN_CONFIGS.findIndex(([label]) => label === name)
+  if (index < 0) throw new Error(`Missing homepage design ${name}`)
+  return index
+}
+
+export const DEFAULT_DESIGN_INDEX = designIndex("Showcase")
 
 function fontHref(design: number, font: number): string {
   return routes.home.href(undefined, {

@@ -2,8 +2,15 @@ import { createController } from "remix/router"
 
 import { routes } from "../routes.ts"
 import { NotFoundPage } from "../ui/not-found-page.tsx"
-import { getIndex } from "./home-page/selection.ts"
-import { DESIGN_OPTIONS, getHomePage, getMe, HomeShell } from "./home-page/shared.tsx"
+import { loadFeaturedProjects, pageRepoClient } from "./home-page/featured-repos.ts"
+import { getIndex, getIndexOrDefault } from "./home-page/selection.ts"
+import {
+  DEFAULT_DESIGN_INDEX,
+  DESIGN_OPTIONS,
+  getHomePage,
+  getMe,
+  HomeShell,
+} from "./home-page/shared.tsx"
 import { createManifestResponse } from "./manifest.ts"
 import { FONT_OPTIONS } from "./public/fonts.ts"
 import { ResumePage } from "./resume-page.tsx"
@@ -11,7 +18,7 @@ import { createSitemapResponse } from "./sitemap.ts"
 import { createWellKnownResponse } from "./well-known.ts"
 
 function getDesignIndex(url: URL): number {
-  return getIndex(url.searchParams.get("design"), DESIGN_OPTIONS)
+  return getIndexOrDefault(url.searchParams.get("design"), DESIGN_OPTIONS, DEFAULT_DESIGN_INDEX)
 }
 
 function getFontIndex(url: URL): number {
@@ -48,12 +55,17 @@ export default createController(routes, {
       let designIndex = getDesignIndex(context.url)
       let fontIndex = getFontIndex(context.url)
       let design = await getHomePage(designIndex)
+      let featuredProjects =
+        designIndex === DEFAULT_DESIGN_INDEX
+          ? await loadFeaturedProjects(pageRepoClient(context.request.signal))
+          : undefined
 
       return context.render(
         <design.HomePage
           me={getMe(designIndex, context.config.CLOUDINARY_CLOUD_NAME)}
           designIndex={designIndex}
           fontIndex={fontIndex}
+          featuredProjects={featuredProjects}
         />,
         { headers },
       )

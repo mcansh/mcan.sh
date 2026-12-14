@@ -3,6 +3,7 @@ import { css } from "remix/component"
 
 import { routes } from "../../routes.ts"
 import { spaceY } from "../public/css-mixins.ts"
+import { fallbackFeaturedProjects } from "./featured-repos.ts"
 import type { HomePageProps } from "./shared.tsx"
 import { DesignSwitcher } from "./shared.tsx"
 
@@ -11,6 +12,24 @@ import { DesignSwitcher } from "./shared.tsx"
 // ============================================================================
 // Features work experience timeline and featured projects
 // Following landing-pages.md: consistent button styles, container styles
+const footerLink = css({
+  fontSize: "var(--text-sm)",
+  lineHeight: "var(--text-sm--line-height)",
+  fontWeight: 500,
+  color: "inherit",
+  textDecoration: "none",
+  borderBottom: "1px solid currentColor",
+  paddingBottom: "2px",
+  transition: "opacity 0.15s ease",
+  "&:hover": { opacity: 0.7 },
+})
+
+const SHOWCASE_PROFILES = [
+  ["GitHub", "https://github.com/mcansh"],
+  ["X", "https://x.com/loganmcansh"],
+  ["LinkedIn", "https://linkedin.com/in/loganmcansh"],
+] as const
+
 export const homePageOptions = css({
   "&, body": {
     minHeight: "100dvh",
@@ -52,26 +71,7 @@ export function HomePage(handle: Handle<HomePageProps>) {
     },
   ]
 
-  let projects = [
-    {
-      name: "React Router",
-      description:
-        "Declarative routing for React, usable as a full framework or a lightweight library. Contributed as a Remix Core Team member, triaging issues and pull requests.",
-      link: "https://github.com/remix-run/react-router",
-    },
-    {
-      name: "Remix (React Router) Fastify",
-      description:
-        "Fastify server adapter and Vite development plugin for React Router framework mode, for serving Remix and React Router apps on Fastify.",
-      link: "https://github.com/mcansh/remix-fastify",
-    },
-    {
-      name: "vite-plugin-svg-sprite",
-      description:
-        "A Vite plugin that transforms any imported svg files and combine them into a cachable svg sprite sheet",
-      link: "https://github.com/mcansh/vite-plugin-svg-sprite",
-    },
-  ]
+  let projects = handle.props.featuredProjects ?? fallbackFeaturedProjects()
 
   let designIndex = handle.props.designIndex ?? 0
   let fontIndex = handle.props.fontIndex ?? 0
@@ -266,9 +266,6 @@ export function HomePage(handle: Handle<HomePageProps>) {
             "@media (width >= 48rem)": {
               gridTemplateColumns: "repeat(2, 1fr)",
             },
-            "@media (width >= 64rem)": {
-              gridTemplateColumns: "repeat(3, 1fr)",
-            },
           })}
         >
           {projects.map((project) => (
@@ -312,18 +309,41 @@ export function HomePage(handle: Handle<HomePageProps>) {
                 mix={css({
                   fontSize: "var(--text-sm)",
                   lineHeight: "var(--text-sm--line-height)",
+                  fontWeight: 500,
+                  marginBottom: "0.5rem",
+                })}
+              >
+                {project.role}
+              </p>
+              <p
+                mix={css({
+                  fontSize: "var(--text-sm)",
+                  lineHeight: "var(--text-sm--line-height)",
                   textWrap: "pretty",
                   color: "rgb(0 0 0 / 0.7)",
-                  marginBottom: "1rem",
+                  marginBottom: "0.75rem",
                   "@media (prefers-color-scheme: dark)": {
                     color: "rgb(255 255 255 / 0.8)",
                   },
                 })}
               >
-                {project.description}
+                {project.blurb}
+              </p>
+              <p
+                mix={css({
+                  fontSize: "var(--text-sm)",
+                  lineHeight: "var(--text-sm--line-height)",
+                  marginBottom: "1rem",
+                  color: "rgb(0 0 0 / 0.7)",
+                  "@media (prefers-color-scheme: dark)": {
+                    color: "rgb(255 255 255 / 0.8)",
+                  },
+                })}
+              >
+                {project.starsLabel}
               </p>
               <a
-                href={project.link}
+                href={project.href}
                 mix={css({
                   display: "inline-flex",
                   alignItems: "center",
@@ -379,57 +399,13 @@ export function HomePage(handle: Handle<HomePageProps>) {
             gap: "1.5rem",
           })}
         >
-          <a
-            href="https://github.com/mcansh"
-            mix={css({
-              fontSize: "var(--text-sm)",
-              lineHeight: "var(--text-sm--line-height)",
-              fontWeight: 500,
-              color: "inherit",
-              textDecoration: "none",
-              borderBottom: "1px solid currentColor",
-              paddingBottom: "2px",
-              transition: "opacity 0.15s ease",
-              "&:hover": { opacity: 0.7 },
-            })}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          <a
-            href={routes.resume.href()}
-            mix={css({
-              fontSize: "var(--text-sm)",
-              lineHeight: "var(--text-sm--line-height)",
-              fontWeight: 500,
-              color: "inherit",
-              textDecoration: "none",
-              borderBottom: "1px solid currentColor",
-              paddingBottom: "2px",
-              transition: "opacity 0.15s ease",
-              "&:hover": { opacity: 0.7 },
-            })}
-          >
+          {SHOWCASE_PROFILES.map(([label, href]) => (
+            <a href={href} mix={footerLink} target="_blank" rel="noopener noreferrer" key={label}>
+              {label}
+            </a>
+          ))}
+          <a href={routes.resume.href()} mix={footerLink}>
             Resume
-          </a>
-          <a
-            href="https://linkedin.com/in/loganmcansh"
-            mix={css({
-              fontSize: "var(--text-sm)",
-              lineHeight: "var(--text-sm--line-height)",
-              fontWeight: 500,
-              color: "inherit",
-              textDecoration: "none",
-              borderBottom: "1px solid currentColor",
-              paddingBottom: "2px",
-              transition: "opacity 0.15s ease",
-              "&:hover": { opacity: 0.7 },
-            })}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
           </a>
         </div>
       </footer>
