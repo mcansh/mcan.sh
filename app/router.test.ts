@@ -260,6 +260,7 @@ test("manifest aliases serve existing icons and support conditional requests", a
   let manifest = JSON.parse(content)
   assert.equal(manifest.name, "Logan McAnsh")
   assert.equal(manifest.description, HOME_PAGE_DESCRIPTION)
+  assert.equal(manifest.id, "/?homescreen=1")
   assert.equal(manifest.start_url, "/")
   assert.equal(manifest.display, "standalone")
   assert.equal(manifest.theme_color, "#ffffff")
