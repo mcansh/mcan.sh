@@ -11,7 +11,6 @@ process.env.CLOUDINARY_CLOUD_NAME = "website-test"
 process.env.PUBLIC_ORIGIN = "https://preview.example.com:8443"
 process.env.SENTRY_REPORT_URL = "https://reports.example.com/csp"
 delete process.env.SENTRY_DSN
-delete process.env.VITE_SENTRY_DSN
 
 const { default: workerAdapter, createWorker } = await import("./entry.server.tsx")
 const { createApp } = await import("./router.tsx")
