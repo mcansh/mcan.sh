@@ -6,7 +6,6 @@ import { routes } from "./routes.ts"
 process.env.CLOUDINARY_CLOUD_NAME = "website-test"
 delete process.env.SENTRY_REPORT_URL
 delete process.env.SENTRY_DSN
-delete process.env.VITE_SENTRY_DSN
 
 const { createApp, router } = await import("./router.tsx")
 const { DEFAULT_PUBLIC_ORIGIN, parseEnv } = await import("./utils/env.ts")
@@ -261,7 +260,7 @@ test("manifest aliases serve existing icons and support conditional requests", a
   let manifest = JSON.parse(content)
   assert.equal(manifest.name, "Logan McAnsh")
   assert.equal(manifest.description, HOME_PAGE_DESCRIPTION)
-  assert.equal(manifest.start_url, "/?homescreen=1")
+  assert.equal(manifest.start_url, "/")
   assert.equal(manifest.display, "standalone")
   assert.equal(manifest.theme_color, "#ffffff")
   assert.equal(manifest.background_color, "#ffffff")

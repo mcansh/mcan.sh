@@ -4,7 +4,6 @@ import { test } from "node:test"
 process.env.CLOUDINARY_CLOUD_NAME = "website-test"
 delete process.env.SENTRY_REPORT_URL
 delete process.env.SENTRY_DSN
-delete process.env.VITE_SENTRY_DSN
 
 const { router } = await import("../router.tsx")
 
