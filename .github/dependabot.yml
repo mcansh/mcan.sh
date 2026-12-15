@@ -21,6 +21,10 @@ updates:
     assignees:
       - mcansh
     groups:
+      remix:
+        patterns:
+          - "@remix-run/*"
+          - remix
       oxc:
         patterns:
           - "@oxlint/*"
