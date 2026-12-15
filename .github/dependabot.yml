@@ -5,7 +5,31 @@ updates:
     schedule:
       interval: weekly
       timezone: America/Detroit
+    assignees:
+      - mcansh
     groups:
       github-actions:
         patterns:
           - "*"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      time: "10:00"
+      timezone: America/Detroit
+    assignees:
+      - mcansh
+    groups:
+      oxc:
+        patterns:
+          - "@oxlint/*"
+          - oxfmt
+          - oxlint
+          - oxlint-tsgolint
+      vite:
+        patterns:
+          - "@vitejs/*"
+          - "@vitest/*"
+          - vite
+          - vitest
