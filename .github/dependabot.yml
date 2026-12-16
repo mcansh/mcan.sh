@@ -37,3 +37,6 @@ updates:
           - "@vitest/*"
           - vite
           - vitest
+      sentry:
+        patterns:
+          - "@sentry/*"
