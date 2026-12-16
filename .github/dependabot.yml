@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      timezone: America/Detroit
+    assignees:
+      - mcansh
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      time: "10:00"
+      timezone: America/Detroit
+    assignees:
+      - mcansh
+    groups:
+      remix:
+        patterns:
+          - "@remix-run/*"
+          - remix
+      oxc:
+        patterns:
+          - "@oxlint/*"
+          - oxfmt
+          - oxlint
+          - oxlint-tsgolint
+      vite:
+        patterns:
+          - "@vitejs/*"
+          - "@vitest/*"
+          - vite
+          - vitest
+      sentry:
+        patterns:
+          - "@sentry/*"
