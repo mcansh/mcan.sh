@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
     remix({
       serverHandler: false,
       clientEntry: "app/actions/public/entry.ts",
-      serverEntry: "app/entry.server.tsx",
+      serverEntry: "app/entry.server.ts",
     }),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
   ],
