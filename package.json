@@ -16,7 +16,8 @@
     "test:browser": "remix test --type browser --type e2e",
     "typecheck": "tsc --noEmit",
     "format": "oxfmt",
-    "lint": "oxlint --fix"
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint"
   },
   "dependencies": {
     "@mcansh/http-helmet": "^0.13.2",
