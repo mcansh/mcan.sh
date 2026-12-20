@@ -8,7 +8,9 @@ const manifest = JSON.stringify(
     name: "Logan McAnsh",
     short_name: "LM",
     description: HOME_PAGE_DESCRIPTION,
-    start_url: "/?homescreen=1",
+    // Installed apps were identified by the previous start_url.
+    id: "/?homescreen=1",
+    start_url: "/",
     background_color: "#ffffff",
     theme_color: "#ffffff",
     display: "standalone",
