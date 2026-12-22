@@ -2,13 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { RepoClient } from "./featured-repos.ts"
-import {
-  FEATURED_REPOS,
-  formatStarCount,
-  loadStats,
-  readCachedStats,
-  refreshMissing,
-} from "./featured-repos.ts"
+import { FEATURED_REPOS, loadStats } from "./featured-repos.ts"
 
 function loadAllStats(client: RepoClient) {
   return Promise.all(FEATURED_REPOS.map((repo) => loadStats(repo, client)))
@@ -86,7 +80,7 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
 
   let first = await loadAllStats(client)
   assert.deepEqual(
-    first.map((stats) => stats.stars),
+    first.map((stats) => stats?.stars),
     [...starsByRepo.values()],
   )
   assert.deepEqual(
@@ -110,13 +104,10 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
   let fetchCalls = calls.length
   let second = await loadAllStats(client)
   assert.equal(calls.length, fetchCalls)
-  assert.deepEqual(
-    second.map((project) => project.stars),
-    first.map((project) => project.stars),
-  )
+  assert.deepEqual(second, first)
 })
 
-test("GitHub errors, bad payloads, and timeouts use the built-in star counts and skip the cache", async () => {
+test("GitHub errors, bad payloads, and timeouts omit counts and skip the cache", async () => {
   let cases: Array<(url: string, init: RequestInit | undefined) => Response | Promise<Response>> = [
     () => new Response(null, { status: 500 }),
     () => new Response("not-json", { status: 200 }),
@@ -145,12 +136,8 @@ test("GitHub errors, bad payloads, and timeouts use the built-in star counts and
     let { client, entries } = createClient(respond, 30)
     let projects = await loadAllStats(client)
     assert.deepEqual(
-      projects.map((project) => project.stars),
-      FEATURED_REPOS.map((repo) => repo.fallbackStars),
-    )
-    assert.deepEqual(
-      projects.map((project) => formatStarCount(project.stars)),
-      ["33,493 stars", "56,669 stars", "221 stars", "29 stars"],
+      projects,
+      FEATURED_REPOS.map(() => null),
     )
     assert.equal(entries.size, 0)
   }
@@ -166,9 +153,10 @@ test("a rate limit is remembered until GitHub allows another request", async () 
   let second = await loadAllStats(client)
   assert.equal(calls, FEATURED_REPOS.length)
   assert.deepEqual(
-    second.map((project) => project.stars),
-    first.map((project) => project.stars),
+    first,
+    FEATURED_REPOS.map(() => null),
   )
+  assert.deepEqual(second, first)
   assert.equal(entries.size, FEATURED_REPOS.length)
   for (let response of entries.values()) {
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60")
@@ -188,20 +176,20 @@ test("an exhausted primary quota uses x-ratelimit-reset and caps the pause at on
   }
 })
 
-test("one failed repository falls back without dropping the others", async () => {
+test("one failed repository omits its count without dropping the others", async () => {
   let { client, entries } = createClient((url) => {
     if (url.endsWith("/remix-fastify")) return new Response(null, { status: 500 })
     return githubResponse("ok", 7)
   })
   let projects = await loadAllStats(client)
   assert.deepEqual(
-    projects.map((stats) => stats.stars),
-    [7, 7, 221, 7],
+    projects.map((stats) => stats?.stars),
+    [7, 7, undefined, 7],
   )
   assert.equal(entries.size, 3)
 })
 
-test("a cold read returns no count, and one shared refresh fills the cache", async () => {
+test("concurrent cold reads share one GitHub request and return the same count", async () => {
   let calls = 0
   let gate = Promise.withResolvers<void>()
   let { client } = createClient(async () => {
@@ -211,22 +199,12 @@ test("a cold read returns no count, and one shared refresh fills the cache", asy
   })
   let repo = FEATURED_REPOS[0]
   assert.ok(repo)
-  assert.equal(await readCachedStats(repo, client), null)
-  let first = refreshMissing(repo, client)
-  let second = refreshMissing(repo, client)
-  for (let attempt = 0; calls === 0 && attempt < 10; attempt += 1) await Promise.resolve()
-  assert.equal(calls, 1)
-  let settled = false
-  void first.then(() => {
-    settled = true
-  })
-  await Promise.resolve()
-  assert.equal(settled, false)
+  let first = loadStats(repo, client)
+  let second = loadStats(repo, client)
   gate.resolve()
-  await first
-  await second
-  assert.equal((await readCachedStats(repo, client))?.stars, 9)
-  await refreshMissing(repo, client)
+  assert.equal((await first)?.stars, 9)
+  assert.equal((await second)?.stars, 9)
+  assert.equal((await loadStats(repo, client))?.stars, 9)
   assert.equal(calls, 1)
 })
 
