@@ -1,6 +1,6 @@
 import { captureException, init } from "@sentry/browser"
 import { revalidate } from "pitlane/vite-plugin-remix/hmr"
-import { run } from "remix/component"
+import { defaultResolveFrame, run } from "remix/component"
 
 const dsn = import.meta.env.SENTRY_DSN
 
@@ -27,6 +27,20 @@ const app = run({
     }
 
     return exported
+  },
+
+  resolveFrame(src, options) {
+    return defaultResolveFrame(src, options, {
+      async fetch(url, init) {
+        let response = await fetch(url, init)
+        if (options?.navigationType && response.headers.get("Cf-Mitigated") === "challenge") {
+          // Stop Remix from intercepting the reload as another client navigation.
+          app.dispose()
+          window.location.reload()
+        }
+        return response
+      },
+    })
   },
 })
 
