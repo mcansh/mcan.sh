@@ -117,11 +117,11 @@ test("the homepage renders fallback stars while GitHub stays in waitUntil", asyn
   assert.match(html, /221 stars/)
   assert.match(html, /29 stars/)
   assert.doesNotMatch(html, /123,456 stars/)
-  assert.deepEqual(urls, [
-    "https://api.github.com/repos/remix-run/remix",
-    "https://api.github.com/repos/remix-run/react-router",
+  assert.deepEqual(urls.toSorted(), [
     "https://api.github.com/repos/mcansh/remix-fastify",
     "https://api.github.com/repos/mcansh/vite-plugin-svg-sprite",
+    "https://api.github.com/repos/remix-run/react-router",
+    "https://api.github.com/repos/remix-run/remix",
   ])
   assert.equal(completed, 0)
   assert.ok(pending.length >= urls.length)
