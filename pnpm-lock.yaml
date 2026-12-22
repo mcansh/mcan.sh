@@ -171,9 +171,7 @@ overrides:
   zod@>=4.0.0 <4.6.6: 4.6.6
 
 patchedDependencies:
-  '@sdxc/seo@2026.11.3':
-    hash: 7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255
-    path: patches/@sdxc+seo@2026.11.3.patch
+  '@sdxc/seo@2026.11.3': 7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255
 
 importers:
 
@@ -193,7 +191,7 @@ importers:
         version: 7.1.2
       '@sdxc/seo':
         specifier: 2026.11.3
-        version: 2026.11.3(patch_hash=7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255)(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+        version: 2026.11.3(patch_hash=7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255)(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@sentry/browser':
         specifier: ^11.10.0
         version: 11.11.0
@@ -205,17 +203,17 @@ importers:
         version: 0.2.4
       pitlane:
         specifier: 1.0.0-alpha.2
-        version: 1.0.0-alpha.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
+        version: 1.0.0-alpha.2(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
       remix:
-        specifier: 3.2.0
-        version: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+        specifier: 3.5.0
+        version: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
     devDependencies:
       '@cld-apis/types':
         specifier: ^0.1.6
         version: 0.1.6(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@cloudflare/vite-plugin':
         specifier: 2.0.0-beta.v.0
-        version: 2.0.0-beta.v.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))(workerd@1.20261012.1)
+        version: 2.0.0-beta.v.0(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))(workerd@1.20261012.1)
       '@oxlint/plugins':
         specifier: ^1.91.0
         version: 1.91.0
@@ -1598,160 +1596,168 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@remix-run/assert@1.0.0':
-    resolution: {integrity: sha512-ygVYpSz7uc7Wg72Ty0rN29J9Qtna30BVwwHF8K/M8WcSt28peoe8jRAAivUQe+7haSizemwUL3E7UxTCBycW9w==}
+  '@remix-run/assert@1.0.1':
+    resolution: {integrity: sha512-GfA6p8vvJrH9hbg+7rm4FCSaD8b1cudOoZH+4knZWifoEnjLgt5PPEAET9Mtm6lKaRBvG/koc2Y8mbYcVRsjnQ==}
 
-  '@remix-run/assets@1.0.2':
-    resolution: {integrity: sha512-qBHzA/yid/4KJRVMcEol5OEoonPWE2JGIpD0V8NYpq9LzvyNLpRS2l7I6vPhwMAeotgOr/Iw8cnH5rBYOG+7Pg==}
+  '@remix-run/assets@1.0.5':
+    resolution: {integrity: sha512-RCHxNyMA2UhGdHGQgMp2mB1LSFLypDm5vMpY2xnodzsJF4BwXSOQ4NHO6UrNbEynXMkl1QWL74M30Alh7TSzYg==}
 
-  '@remix-run/async-context-middleware@1.0.0':
-    resolution: {integrity: sha512-/C1Qx5/R4OqP12RKXCxCRGkZmxc8ZYkvTo50P+5n0jL7SAf+LKP+0AtqcZrV2H5KAoGOoTL32+5odrbAz8oWqA==}
+  '@remix-run/async-context-middleware@1.0.3':
+    resolution: {integrity: sha512-8Hn5PHUX0NyMzVQM70z7Lb8SUK1AL6rt63zMB0CuBiG3qkRF/w7jv52ZTu0wSuXnwG9LHmo7symT+rNBDVVFZQ==}
 
-  '@remix-run/auth-middleware@1.0.1':
-    resolution: {integrity: sha512-GTSXLuTIyayLMElFW5MHlCW8NWsQsHJmxPbuC5JzLb8laTMQ1ZJM6dWUMg0LpOanBZVAaKHfFm7D9kXiVXR1ag==}
+  '@remix-run/auth-middleware@1.0.4':
+    resolution: {integrity: sha512-y2jihKxS423cqro2QKSYmfSmtJTHG851KGLE2iNBEgJKq5xChI+U5QNtp5pe+mIF5ZFsTH7eDsE/s1uZSYWNNA==}
 
-  '@remix-run/auth@1.0.1':
-    resolution: {integrity: sha512-UAmS3OTDVUuVPnc8CGt8P+PmB11GrXjcBoA/I7uVDodlVUkXoxUw+vMqvDzbXEcGxB1vXaSNGO46BeahcIAS8A==}
+  '@remix-run/auth@1.0.4':
+    resolution: {integrity: sha512-ka1bCNML4M7jGatHCI1QgzwvCZJ9LKbnlmcUFtiVvbdpJonYfZcaRYzU+vI5ub08HChtmXKV0zXBO7ShZh+1ZA==}
 
-  '@remix-run/cli@1.0.2':
-    resolution: {integrity: sha512-w4PToihKydREumvMbYfZpaGca4O818uShUftPSG1uLCNsDggji9qA+iilmTxvQFwIZl5/TJ2tWBIhSwnXBKmOg==}
-    engines: {node: '>=24.3.0'}
+  '@remix-run/bun-hmr@0.1.0':
+    resolution: {integrity: sha512-YPS3IwVF+Q+XXN5WTVy+9nGIw1UZXrQNhwcfGj/3YQnkJwqaMR4JX+3to350xqjK/YdVe/+K306o+CsZ8jK4Ug==}
+    engines: {bun: '>=1.4.3'}
 
-  '@remix-run/component-hmr@1.0.1':
-    resolution: {integrity: sha512-HYatL72f/OShfa0G7X+VqPvvJ4bhuAqE6g9MWp3ejZmDTp2RlUzpSJIemrQR8/fswVh7KIvz+oydC6tLkLZsdA==}
+  '@remix-run/cli@1.0.5':
+    resolution: {integrity: sha512-hgKG59o5enpGiswnJnHTIaq6k6Mvi0iaU3YAM3EQxuOxgBmLTjm8JiL8A14MKvayviCs3tb0i0PjAXoC2rfnDw==}
+    engines: {bun: '>=1.4.3', node: '>=24.3.0'}
 
-  '@remix-run/component@1.2.0':
-    resolution: {integrity: sha512-LyPmhklZc9HQkzPYJH82vHSAq3OKC1fGmNwjS+qMYehdc7Dh0qPWI/3+H3x/J068hZ2WoV1fREGQvXcA16TTMA==}
+  '@remix-run/component-hmr@1.1.0':
+    resolution: {integrity: sha512-FjyVe6ZxhvGSP8QkrunIFZXmgQDs3vJ5qE7JzhEG3Mhlk2JUZi36YRZER89S0HVjNvFysQQGvR883cgOmJbdBQ==}
 
-  '@remix-run/compression-middleware@1.0.2':
-    resolution: {integrity: sha512-9nlyitfGIfCMS1BV5tWrTSOwoQ24SOUz6JSNog0PFbUI5TRc9wZUa8zi1QNEpQYUZ7lHXJRfBz//L+NugBQvvQ==}
+  '@remix-run/component@1.5.0':
+    resolution: {integrity: sha512-WYQv5Val5KQ+rWP/XlnAQjpSWAjMyI68n/bYzep/pyrMFX3LVaMgf9Qv2KrWGk9js11a2tXXAAp8luQTJnjBbA==}
 
-  '@remix-run/cookie@1.0.2':
-    resolution: {integrity: sha512-x8VHSWzF0f4Emzg+k4v1+UV0S+EkbhHLvW6WbHTOLMB1QOEqISn31VwZoFUvaHoHtpiUjjkdAbspzKPYhM1/fw==}
+  '@remix-run/compression-middleware@1.0.5':
+    resolution: {integrity: sha512-A+cOdoKCRqBiuTtf75xu3JW7HFSnMB8KnLlVFFYGRretItPHhHm56rJ9HdzCdfErrfqUVgZB8pWTfCQeQTC+gg==}
 
-  '@remix-run/cop-middleware@1.0.0':
-    resolution: {integrity: sha512-yM+iAFg218cS1zLTwoPRUdxSqxmN27pexxg6z0eNRcTFXUcyrVe9lhbaYUGUuI316wGCoh1eiTGuUjkDDbv3qw==}
+  '@remix-run/cookie@1.0.4':
+    resolution: {integrity: sha512-cZAixAHIRSNW76ckgf9INdgyd3iutVN5L3wy4WA7uu+ypmwfig3BuhO9XrVk05p3uLqfZWjprbLLVpm0F7kycQ==}
 
-  '@remix-run/cors-middleware@1.0.2':
-    resolution: {integrity: sha512-K7lRVKJfyopSiNtJkAVmiIRUCGS4qJqoElDZ6WSDY6OkuMBfj99ETytv61GFLyghiSaLiS/csSvTmnHLAhQ3UA==}
+  '@remix-run/cop-middleware@1.0.3':
+    resolution: {integrity: sha512-lLkJfdGiCY0pIp54EPhHC/H2oXIdWEmCxhgJ4YKC6DvpCprBmYetDZ434Rj6aqHYSQByWidFf6c+mz84Wnxa2A==}
 
-  '@remix-run/csp-middleware@1.0.0':
-    resolution: {integrity: sha512-FV44lqHmAeLtlXQQr6/nQFhiLr9EBbk6Rqx6Q0njJtABg+TX2h4y0DSmcEuUbHmQo/KUJEDhMSpBOtSDBUH4aw==}
+  '@remix-run/cors-middleware@1.0.5':
+    resolution: {integrity: sha512-7GQF1ciBV/IS/Ja2TBvWJQWSMZdCkQ3X5Qk60sM5dafopmBaymNcFbsyt/FgKZ52dYI413T1cFh6JMEnLkHC2g==}
 
-  '@remix-run/csrf-middleware@1.0.1':
-    resolution: {integrity: sha512-uJHS9oCtpG6tQwLSw7rxce6LWgWbtoBo5pq5tMqv4BmaL2spshDPPX2/nS8CVVCheDjTdM6tK2XtuPiWlHxx5Q==}
+  '@remix-run/csp-middleware@1.0.3':
+    resolution: {integrity: sha512-OBRfgVAs2B0/hhZkSza0AzTQWfi4x3mwEOY9s9qBkuh5SGdyAZP4fIrUCldP+4V/2tR3Jis9kCVCjSvbD61CFQ==}
 
-  '@remix-run/data-schema@1.0.0':
-    resolution: {integrity: sha512-xuJlVJiVLHLLb5eBUZjG3+Xb7F/DSYcTBFGdGvaqJ1HJTIxlthD2xXyfLTq1Y4pTWm7N7Vasq7p5Y+v7n/jzSQ==}
+  '@remix-run/csrf-middleware@1.0.4':
+    resolution: {integrity: sha512-5sFXzSH0/pYiVEEbDoV1drCY3LUM43WxqEMpf2ge4T0V+H2ZRqFx64hHtgvMdqjF3ergtL+wlax0sQphOaGiWw==}
 
-  '@remix-run/data-table-mysql@1.0.0':
-    resolution: {integrity: sha512-jaJtYGpwWWbFMdXg4pZ6iQeG4RBKRpxLX96HP0hYm420Ad5hjPjPIk+WugSe96zbJHMs4RR6iCXKjf/Zmeu2ug==}
+  '@remix-run/data-schema@1.0.2':
+    resolution: {integrity: sha512-+rXyxaaQiU+/n/+v90Xo5hcgsraqptirmSyPuNQv9kvHd/uBVqMu1yM+hphJnMxOCHSfFRVcwKaGsEKXv14m1Q==}
+
+  '@remix-run/data-table-mysql@1.1.2':
+    resolution: {integrity: sha512-BUP0X2uTZ22R7fSpXjU+uIC/SKuCCaVwaMDS03HWQvghv4LQm1DxJtPBAxVjI4A7vn5Vhou08Vn7FJZwlAkmFA==}
     peerDependencies:
       mysql2: ^3.15.3
     peerDependenciesMeta:
       mysql2:
         optional: true
 
-  '@remix-run/data-table-postgres@1.0.0':
-    resolution: {integrity: sha512-dB4qrkyqASHPEpqMwRI3n+v5JQfAYNrClYaL5sfhCw56WR4j+amBf4D3KynCvW+6W47ROKmXf6MWXd2UyUprwQ==}
+  '@remix-run/data-table-postgres@1.0.3':
+    resolution: {integrity: sha512-n3lf4rIqWFYsVP0wJU8UPz9Ye8xwCX5n+bck8MRCiPM7AAL/ElaLRrVF+lgWb3xTGP7W+4/a2BQmWBIs+Z58kA==}
     peerDependencies:
       pg: ^8.16.3
     peerDependenciesMeta:
       pg:
         optional: true
 
-  '@remix-run/data-table-sqlite@1.0.0':
-    resolution: {integrity: sha512-Z3dDBCv6vfWbCNS3dsQ0SiVJiiRMH4nEOFGCLcgw9lnaBrYhCao4jmF4wiikvZWnCjk0FcymR7D688LHlRMSJg==}
+  '@remix-run/data-table-sqlite@1.1.2':
+    resolution: {integrity: sha512-X//upX1w9GjDY5ti/w4DRsuR4SzF6zzITMcPTwlJ/Z3m0p9wcyRazaQGmsxRcaYIQ8x6PAzCg+0uMHcY5hJU7A==}
 
-  '@remix-run/data-table@1.0.0':
-    resolution: {integrity: sha512-aFY0MxCH7NZp8HEJttGXsMQhdL5XeK9s34hW5stGdFfRST8WbGTApHMq78jahMBO6LaWgP/PNZRk9Mjr1GUYoA==}
+  '@remix-run/data-table@1.2.1':
+    resolution: {integrity: sha512-4FX4ir2URapRmbzAp5nbPl00yA+8PI3/hwl0YA9jhs2M2T8/pqURxb476R47mLZfynUH5IulNDwRqBjlOyjvmg==}
 
-  '@remix-run/fetch-proxy@1.0.2':
-    resolution: {integrity: sha512-DbUfvE7JlKK6QO3pq9WRP5EsSlxL/NL0G+QhB0ld2SA96OJwFmZSdqqPvn513Uw65FaPfdc3KXJuC1ape2WfSQ==}
+  '@remix-run/fetch-proxy@1.0.4':
+    resolution: {integrity: sha512-XxcfTn3SaUI5LliIB6ZI39Kaj19i30HN9MqFkXIOOc50h9wieJtO3dDDaOEp/PFw8qkSLl23Xpdt4y/tnuwuVQ==}
 
-  '@remix-run/fetch-router@1.0.0':
-    resolution: {integrity: sha512-rvtg1Gtz1oJKL4nk1Jlp5Qh0auTYQBrcaGr7dtSse6iERcEWdRFVqtXWuNYXuwJwXieJE179ZKZRxXEyyTq9og==}
+  '@remix-run/fetch-router@1.1.1':
+    resolution: {integrity: sha512-K7LaOgZ3mUVOY4R8jGL/L+apLCXmlhEvJOOHL4+HxD/Nsvv8aQ7zxvKOjObHAb2ixrrL+WnFnG+7ePE13k8z5w==}
 
-  '@remix-run/file-storage-s3@1.1.1':
-    resolution: {integrity: sha512-ZOdCiXLkYvKCBmZGHacY7nv3diXz6rn1+o5hx9Gp7QoJ1h82nObfKU450f7SdWXRcXLzfALtgUG9aAwZUjNNbA==}
+  '@remix-run/file-storage-s3@1.1.3':
+    resolution: {integrity: sha512-+ae+8ShStzZshnXmbRZAPtFVHJzQjieqb1KIuoZxeG/lRRju2qMw/jJ3Pij9eFiRZz0pw1o3kDaMPiyRnN9vOQ==}
 
-  '@remix-run/file-storage@1.0.1':
-    resolution: {integrity: sha512-Jj8/7UqYBl60jkxJehsYXA70gS8nmQlaA0SX36MzS/9tXTs/tSe6VPjCdZBewISkBZaPUg9DzyRitF2C+wUwSA==}
+  '@remix-run/file-storage@1.0.3':
+    resolution: {integrity: sha512-HTgsOxkbWVTdD+PO2Fiai/HR5NGKXLgphpOMWzGW/mbtJDm2JmDzb5hXxcAIp0WgnFiQoabtUnvL7roNfJ+kgg==}
 
-  '@remix-run/form-data-middleware@1.1.1':
-    resolution: {integrity: sha512-upji+HWBtnceJV/BWOeAtvSj/D8MVmuhc2p++eswRAXVl3Tt478fJhDcPNx694geqFFk7DkaMS9kKj5gfjqWjQ==}
+  '@remix-run/form-data-middleware@1.1.4':
+    resolution: {integrity: sha512-ZTHlz/kBDNjJKDSHR40BhVV8xpmr4FQEwrW3bgLPvKg/3NHnAZsbYuYK5dYWCB3pCyXwj1ZOjMOPmb1mHC6vQg==}
 
-  '@remix-run/form-data-parser@1.1.1':
-    resolution: {integrity: sha512-LHT4ZxVlosFyPcjs5ubwP/TTBBYqj9Bk8mIznwcuki/AI1/uLp6UlVAgmjY44O+35eAp/E9YjVcmAyHv9aNr4g==}
+  '@remix-run/form-data-parser@1.1.3':
+    resolution: {integrity: sha512-ycOM0nheWA7h4PNsIOS9bXpeovpAJGQkBXdzPG9M6Crys6+vdD91/ldyk9l1JVu+mf63iGiQsMn+oZabALR5nA==}
 
-  '@remix-run/fs@1.0.0':
-    resolution: {integrity: sha512-LW8oPMgyG075h/Dbq0tIrAHIYnR+gb/1RKYVNQQECij7dCua/mviHuSwGcTB73xSH+OKreSYDxxSgvvemK56Ig==}
+  '@remix-run/fs@1.0.2':
+    resolution: {integrity: sha512-6aanOeOQ3aZZGEAmDBr+QqftJmEhSoMU7kv8c4dB4qfHQbKgu+hWtCg4AgqNCi72JuAg9pslUnOOeUuZck6qxA==}
 
-  '@remix-run/headers@1.1.0':
-    resolution: {integrity: sha512-Rmzn+WesET0EfVukEHYYKT6RV9HYQb9WGdda3oWedQJXCoHnrXgaQc39DdwZ2rztI05izBAOF1HEHmEpGtjKHQ==}
+  '@remix-run/headers@1.1.2':
+    resolution: {integrity: sha512-ZBRBUQ0n7aXW+wP0ZQQwxUPBCRnrtYsNXWXC4kmrSnVfFYOZ9mjODR8ZR7vaMmtcUf1ub6inZhMUlh3Xbz/pLA==}
 
-  '@remix-run/html-template@1.0.0':
-    resolution: {integrity: sha512-XX2VgVMf4d8Mk3bvcDkHqHQEfXLjny8SE5QApXaTbc7F2BpuQbtTVji2d8Aqlo7U4V5ZGOPZqdbGhwjI2Iknqw==}
+  '@remix-run/html-template@1.0.1':
+    resolution: {integrity: sha512-LEb55QCMc/Bx7De3PddBjJTDi6mkdn3TF2oyVtmU/Xbis2oQlEwkIWPLQPBs3t0IG59tb3kXkN9M/N4KtNOoeQ==}
 
-  '@remix-run/lazy-file@5.0.8':
-    resolution: {integrity: sha512-ZnmFucfv4tDgkXt8RA51NhfL7KUMoDiJ/yZP2cw/qMgSDYSGLWsnwiCOwSKL+aMEy6eHeY2pvP3KxKPBLfVh8g==}
+  '@remix-run/lazy-file@5.0.9':
+    resolution: {integrity: sha512-KPK+pAgdNyLPCWgOo7bhPmbxPevG9yEXdHueFt0QT3GBpRDRv1A9AmAiWLGuvcASIOf4LkT3xyZQKHkUQj9K6w==}
 
-  '@remix-run/logger-middleware@1.0.0':
-    resolution: {integrity: sha512-TbnW95Bvcf5dCr1aZqQxLhB7gzirzucNOwY+jgRKY5eyOf+NqPrawtdbIPxowOB4GWc10D19FK7QwQyz5U2ncg==}
+  '@remix-run/logger-middleware@1.0.3':
+    resolution: {integrity: sha512-85w+P/uAzIDMboY8SYYyQl72I7cFPHwsvjHusEG4LVAMGAfpt+2fCRZj0xeEOqQvkjN5yX6eq5jBgsM/+uLaPQ==}
 
-  '@remix-run/method-override-middleware@1.0.0':
-    resolution: {integrity: sha512-SrctSE6kvKs1fISXB2JgJgxkDd30IrMF22JBh0glPQ/v0H5K4vtlLpY+GKB3nyn5bZphcufFz65fM1PKQm6PiA==}
+  '@remix-run/method-override-middleware@1.0.3':
+    resolution: {integrity: sha512-/BQhch5htt2Qr5HPt0iZEPNVU1ppltevFCKYzgY97u6obQx0ESiemV2Pi7iXtz0BpHvmEbI5IsjONT7incZyUg==}
 
-  '@remix-run/mime@1.0.0':
-    resolution: {integrity: sha512-oOPL/TMsNIbfNpSzjtZhTmIeqfgCYM3mQOYs13UsHKTmgLRgKfiNz4B1q/SN3juhCrtPwDwjwUEx1Vn8vp9SEg==}
+  '@remix-run/mime@1.0.1':
+    resolution: {integrity: sha512-TbE0l+/zBdh1hgwO02M+nF2NfwyQYH6nVNeqW0z8QAnPhbpvqCkEtpMqUtdLWgAE2nKrwgOsNLiptEU0W6fNFg==}
 
-  '@remix-run/multipart-parser@1.1.1':
-    resolution: {integrity: sha512-ofIL0mdDH73NtiiowYf7yMlI9vv60Xe1jEzuJl2gGLnwScT7ai2wB0osvMmXJmumzxZ237YaMo2drM5hb7ULxg==}
+  '@remix-run/multipart-parser@1.1.3':
+    resolution: {integrity: sha512-1Uqf732H75dYLCr1TAl8Iohy3QO86WU7SC5zZrOqqQYfgIKBCd+Z+2q/rO21XpwqjPYGLdOCHnQep96xdRsCUA==}
+    engines: {bun: '>=1.4.3'}
 
-  '@remix-run/multiple-import-maps-polyfill@1.0.1':
-    resolution: {integrity: sha512-WZWxJp+c8lGv7Q9fgXGfqkV7R2Oz05VtlKX2NJOmDEdAQIyPWFjg9nJRE0H9v2nGk45tuQpqIvn6/xQV3iTh9g==}
+  '@remix-run/multiple-import-maps-polyfill@1.0.2':
+    resolution: {integrity: sha512-ixqLrvllKHxek3yaGbt2//XjFs/vpZAgtGT/H/MFutZZwFS+TLb85hObnLeizDELTBL9DiWYDxhI7JKLbPGmng==}
 
   '@remix-run/node-fetch-server@1.0.0':
     resolution: {integrity: sha512-M/zI70dmLQdIae+mG95XecvoI3uw0o/ZwflsMAFtaQA/MceznyKaT8aSPvvGVK6yRufzQrY++Ohwei7EhyY3qw==}
 
-  '@remix-run/node-hmr@1.0.0':
-    resolution: {integrity: sha512-FXZqUf1THrxzs0t5Hau/tY8nQCCtS/P6tnGhz/QZfSpmh1Zn4CEzwe9LeJoYY3JNwVUCRZ1EcxQRRDk1jWRFKQ==}
+  '@remix-run/node-fetch-server@1.2.0':
+    resolution: {integrity: sha512-+TCBMOsMqRc01Tsaw2IRNvPJ2OXEOUJlYbmHm7quy1PBIL+XwfQkmU2D7Oxo2BKA8RQ6Ca3G7Jr2pz1Xe8zo4A==}
 
-  '@remix-run/node-tsx@1.0.0':
-    resolution: {integrity: sha512-K/HBHJLDLBpZFB0cBSjuqXdDeE6Q5m/S2yq3Xdzpcc6pDPEmKbmajsF0s8S+6aJnaujye58lnX4hfwVZXXWQCg==}
+  '@remix-run/node-hmr@1.1.0':
+    resolution: {integrity: sha512-7cStk6DzwRXyKIqcfb6qYL/7cGkxTQvvQxE7EUXpPoTz2lUKjh4qOfdBFy8zBVgGx28Wx2K3+i1TBf45XJVm2w==}
+
+  '@remix-run/node-tsx@1.0.2':
+    resolution: {integrity: sha512-vZxv4bupG6ICPs0wErbWsnUVbAt4vN2v2abT8GTbEUe5EjQgy4QCsznYH++5F7gfpf85fr2kfa717M6Z858YsQ==}
     engines: {node: '>=24.3.0'}
 
-  '@remix-run/render-middleware@1.1.0':
-    resolution: {integrity: sha512-A+/brZUXobXMtTqSsMC8DDML9cprrhsPKsdH5fzq3cmbpilb38qWwO30lSnepglj06aS+DuG6pAGlGCaJ1tbRA==}
+  '@remix-run/render-middleware@1.1.3':
+    resolution: {integrity: sha512-L87Fr2BaDr0HGQoiqs7Uou3yhAtbEb4aFK5ADfyoa2GPIaPRCklzxyjbNWV5+QS8ruzukzUFppCwUZOTWm+kkQ==}
 
-  '@remix-run/response@1.0.2':
-    resolution: {integrity: sha512-H2lThUxjV8+Ai0rdzEgctIVZDm9lGhp+HG3xvP2Og4GA+CZPsoBaCOctCRBxDLOTxW8enkB9/JONraYpmPMuhw==}
+  '@remix-run/response@1.0.5':
+    resolution: {integrity: sha512-ZYHX/jUqXbY/mhbSpo8J4O16RTNGdgBZWFE1ZtvN19PseS62nyxtXsHtsYA2hWuck2jpkNRRUjiKLERS8v5fVQ==}
 
-  '@remix-run/route-pattern@1.0.0':
-    resolution: {integrity: sha512-EsI8J5AcDpnV76lGcpwPCqCN1Vj7X2eNPqgUr+RjInTsm4iTnrGzn0iIUxpUjQ5/Ba1cAd8CMMbsA2bjEjZiyQ==}
+  '@remix-run/route-pattern@1.1.0':
+    resolution: {integrity: sha512-SPGwWtSOzTPIerrgBSe2+PuyeCwLk2r+FxvDNhON0xI2RVV5lfyypPyLlOGyUKImmKZjeU4gXNJpfXQ+RFxWyA==}
 
-  '@remix-run/session-middleware@1.0.2':
-    resolution: {integrity: sha512-yb4uThITtGfSd3OGieI4AeA/+qkesLVVUie12kFT2uuSXRhGCC2W2783NNuGSBbzqMGvbLXg2SRijDdYI/fx+w==}
+  '@remix-run/session-middleware@1.0.5':
+    resolution: {integrity: sha512-0C+xuoDiHr6fpuKSs/P7uktat3OkAuxBjOouToMlZdJOoM16GihQWW8+qmQZQJ+n/FqBJFz2A5JaARKaK+Z9Vg==}
 
-  '@remix-run/session-storage-memcache@1.0.1':
-    resolution: {integrity: sha512-LfKw8fpAsJJ7gsBAuF1iFJPA6yfzakRiS9u0dahYw8Jn4AetDMUEyk6ZeGpld2+mZ5DDzr0147M53f2F9/LiDw==}
+  '@remix-run/session-storage-memcache@1.0.2':
+    resolution: {integrity: sha512-e9lA0mQfwT/Xehg+cQZEnji7NeC2OTmY/FfWYyEVd2hcJblQbfC0j4p2MR6F/B2RbMDuAOTxTq1ETOQtFjQNmA==}
 
-  '@remix-run/session-storage-redis@1.0.1':
-    resolution: {integrity: sha512-FRkldqpnZRWV1oR7p1D2Cti6SkQwNizbjDf67oiPhSkyogEY0g3hD7VakuaUSTynUVygCZUz39wTBnlle1JCrQ==}
+  '@remix-run/session-storage-redis@1.0.2':
+    resolution: {integrity: sha512-dd9uHQkn6V2Tv3hDYIqwKcJ2Y2ayqAifl+RrIqGpDIjr8aadVaaxgVxFVdEz8fA9+aUCvcjq2C9tdm6/drbLAg==}
     peerDependencies:
       redis: ^5.10.0
     peerDependenciesMeta:
       redis:
         optional: true
 
-  '@remix-run/session@1.0.1':
-    resolution: {integrity: sha512-EA3jOeD1nuUagYGbh4XT30QrUgszVnPyny0Lj0XiZB1r2HTM1H8nNLy7NymeMwYUJGkxuiALQgDium9DaxygQg==}
+  '@remix-run/session@1.0.2':
+    resolution: {integrity: sha512-4TksOgE0uT5VLJdh9CdqTxNW1jc28D/1PZaurPZAfZxyqfb9Ju1iL8DIhuBnZPYfb26Ni2uNCAWvauXHU35tfA==}
 
-  '@remix-run/spa@1.0.2':
-    resolution: {integrity: sha512-Idwb8tY33brdYl2IAPw1IBSIgfmUZyslYmKv3jr+dkJKgj+1n2SdsqdhVDCxe9q+XXKhdrf2lQcIpWVvaQqn0Q==}
+  '@remix-run/spa@1.0.5':
+    resolution: {integrity: sha512-ORchw65Hlv2kz8GSzufWu46PPHEElX3rJt2uBtkF95Jvd/KAzV6D6zYlmxNM0QhbuytbtjuyvRWPe3ZGLsmiTQ==}
 
-  '@remix-run/static-middleware@1.0.2':
-    resolution: {integrity: sha512-v+Aw/RZ3Zpf8ZUmeZaBLsHVedrR8NZiu9cEulq21E8ZABTpAEPIAEEePdm0vXvMSroy2GbkOvTrGXtrGN2GbTw==}
+  '@remix-run/static-middleware@1.0.5':
+    resolution: {integrity: sha512-zGf0m5Q9ecrdNNy7goy0zh7cd9zeCVxjYOr8nlCUAN7BOa+jImSeUXL0AtS2iC6cJ16yQZF1tcLjSYnfYQd6PQ==}
 
   '@remix-run/tar-parser@1.0.1':
     resolution: {integrity: sha512-NvdXpXMZg61vk3xtF+CSqiLKIh91c0R03/m6k2JQnEHN9YOCbYJRllpVh7GfR65RTudXrp5Ol9rmA0FFhLmM5w==}
@@ -1759,9 +1765,9 @@ packages:
   '@remix-run/terminal@1.0.0':
     resolution: {integrity: sha512-3O310KO1kIlAx6S1plIQ0z8nM3zbuEQc13+QBLeHJZ6+zqBqQePu3M4U/JLodYqqnhNCVUN9xALMP8QHEOgdEg==}
 
-  '@remix-run/test@1.1.0':
-    resolution: {integrity: sha512-jP8kECMrM18cjxi7RKaTznEwdX1txlNiNW/Mba5bsceWzbw2CY9HuHWP87ANnI5FvYaAF73HHo0UDdwTnGLFOw==}
-    engines: {node: '>=24.3.0'}
+  '@remix-run/test@1.2.2':
+    resolution: {integrity: sha512-rf2FGJXpV8T2wsVJtY9AOhDVN7yIGbS3GWghRlGBUofsA7cJk2P0UbScycm4hdcRQty3S3VBlzpYd8fKGhAthw==}
+    engines: {bun: '>=1.4.3', node: '>=24.3.0'}
     peerDependencies:
       playwright: ^1.60.0
     peerDependenciesMeta:
@@ -2166,6 +2172,18 @@ packages:
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
 
+  '@typescript-eslint/scope-manager@8.76.0':
+    resolution: {integrity: sha512-KVbsme1Zf4klZYq/1gzE3J2jtE/k34FrFv/Fx7il62SkIaL+d+nMOKDK8fe4wuaDpcAFMWsV5lZQeCdpV6AKfA==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@typescript-eslint/types@8.76.0':
+    resolution: {integrity: sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@typescript-eslint/visitor-keys@8.76.0':
+    resolution: {integrity: sha512-6UpwGN+GRJHab+ultfBzfKzUMZL4yaRAWvcpZt/l8ZavFItPL25s+c+NmhkodlvngWmvVcrWMG6/g+aRClQmjg==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
     engines: {node: '>=16.20.0'}
@@ -2461,6 +2479,10 @@ packages:
     resolution: {integrity: sha512-HrJrvZv5ayxBzPfwphOoNzkzOIIlifzk0KJrGK2c8R4+LKpMtpYLQeUdjnwjWv/LZlkH2laZk+4w78pi99D4Vw==}
     engines: {node: '>=18'}
     hasBin: true
+
+  eslint-visitor-keys@5.0.1:
+    resolution: {integrity: sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -2901,9 +2923,9 @@ packages:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
 
-  remix@3.2.0:
-    resolution: {integrity: sha512-qQ9/KYFIFvz1LCVEVl/sLL7ScBNnh5WZeh/FKu13/d/dOVPZv8YhsvOsCV2njo3HnxUN89MsNiRz36/ynxojPg==}
-    engines: {node: '>=24.3.0'}
+  remix@3.5.0:
+    resolution: {integrity: sha512-UMay8jV7svLM/d1elsHuU0sUR6y1gFApRYAwyTctmWTeilOq1PePbIGS2b7r3H2OPzQ8GqU0X5vPmw2D9CVaLA==}
+    engines: {bun: '>=1.4.3', node: '>=24.3.0'}
     hasBin: true
     peerDependencies:
       mysql2: ^3.15.3
@@ -3168,6 +3190,9 @@ snapshots:
       agadoo: 2.0.0
       bundlewatch: 0.3.3(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       husky: 4.3.8
+    transitivePeerDependencies:
+      - debug
+      - supports-color
 
   '@cld-apis/utils@0.2.0':
     dependencies:
@@ -3194,6 +3219,7 @@ snapshots:
       miniflare: 5.20261012.0-beta(@types/node@26.6.6)
       workerd: 1.20261012.1
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
 
@@ -3202,6 +3228,7 @@ snapshots:
       miniflare: 5.20261101.0-beta(@types/node@26.6.6)
       workerd: 1.20261101.1
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
 
@@ -3211,7 +3238,7 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261012.1
 
-  '@cloudflare/vite-plugin@2.0.0-beta.v.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))(workerd@1.20261012.1)':
+  '@cloudflare/vite-plugin@2.0.0-beta.v.0(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))(workerd@1.20261012.1)':
     dependencies:
       '@cloudflare/build-output-utils': 0.9.2
       '@cloudflare/config': 0.26.0
@@ -3222,8 +3249,10 @@ snapshots:
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
       ws: 8.21.0
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
+      - workerd
 
   '@cloudflare/workerd-darwin-64@1.20261012.1':
     optional: true
@@ -3495,6 +3524,13 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
+  '@napi-rs/wasm-runtime@1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
+    dependencies:
+      '@emnapi/core': 1.11.2
+      '@emnapi/runtime': 1.11.3
+      '@tybys/wasm-util': 0.10.4
+    optional: true
+
   '@octokit/auth-token@6.0.0': {}
 
   '@octokit/core@7.0.8':
@@ -3587,9 +3623,12 @@ snapshots:
   '@oxc-minify/binding-openharmony-arm64@0.121.0':
     optional: true
 
-  '@oxc-minify/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@oxc-minify/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
     optional: true
 
   '@oxc-minify/binding-win32-arm64-msvc@0.121.0':
@@ -3649,9 +3688,12 @@ snapshots:
   '@oxc-parser/binding-openharmony-arm64@0.121.0':
     optional: true
 
-  '@oxc-parser/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@oxc-parser/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
     optional: true
 
   '@oxc-parser/binding-win32-arm64-msvc@0.121.0':
@@ -3778,9 +3820,12 @@ snapshots:
   '@oxc-transform/binding-openharmony-arm64@0.121.0':
     optional: true
 
-  '@oxc-transform/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@oxc-transform/binding-wasm32-wasi@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
     optional: true
 
   '@oxc-transform/binding-win32-arm64-msvc@0.121.0':
@@ -3932,39 +3977,39 @@ snapshots:
     optionalDependencies:
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
 
-  '@pitlane/content@0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))':
+  '@pitlane/content@0.4.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))':
     dependencies:
       es-module-lexer: 2.3.2
       yaml: 2.9.1
     optionalDependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
 
-  '@pitlane/crawler@0.3.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@pitlane/crawler@0.3.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
-  '@pitlane/data-table-d1@0.3.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@pitlane/data-table-d1@0.3.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
-  '@pitlane/theme@0.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@pitlane/theme@0.5.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
       csstype: 3.2.3
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@pitlane/vite-plugin-fetch-server@0.1.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))':
     dependencies:
       '@remix-run/node-fetch-server': 1.0.0
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
 
-  '@pitlane/vite-plugin-remix@0.8.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))':
+  '@pitlane/vite-plugin-remix@0.8.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))':
     dependencies:
       '@pitlane/assets': 0.1.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
-      '@pitlane/crawler': 0.3.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@pitlane/crawler': 0.3.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@pitlane/vite-plugin-fetch-server': 0.1.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
       magic-string: 0.30.21
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
 
   '@poppinss/colors@4.1.6':
@@ -3979,240 +4024,275 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@remix-run/assert@1.0.0': {}
+  '@remix-run/assert@1.0.1': {}
 
-  '@remix-run/assets@1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/assets@1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
       '@oxc-project/runtime': 0.121.0
-      '@remix-run/file-storage': 1.0.1
-      '@remix-run/headers': 1.1.0
-      '@remix-run/mime': 1.0.0
+      '@remix-run/file-storage': 1.0.3
+      '@remix-run/headers': 1.1.2
+      '@remix-run/mime': 1.0.1
       chokidar: 5.0.0
       es-module-lexer: 2.3.2
       get-tsconfig: 4.14.3
       lightningcss: 1.33.0
       magic-string: 0.30.21
-      oxc-minify: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      oxc-minify: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       oxc-resolver: 11.24.2
-      oxc-transform: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      oxc-transform: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       picomatch: 4.0.7
       source-map-js: 1.2.2
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/async-context-middleware@1.0.0':
+  '@remix-run/async-context-middleware@1.0.3':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
+      '@remix-run/fetch-router': 1.1.1
 
-  '@remix-run/auth-middleware@1.0.1':
+  '@remix-run/auth-middleware@1.0.4':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/session': 1.0.1
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/auth@1.0.1':
+  '@remix-run/auth@1.0.4':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/session': 1.0.1
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/cli@1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)':
+  '@remix-run/bun-hmr@0.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@remix-run/assets': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/data-table': 1.0.0
-      '@remix-run/data-table-mysql': 1.0.0
-      '@remix-run/data-table-postgres': 1.0.0
-      '@remix-run/data-table-sqlite': 1.0.0
       '@remix-run/terminal': 1.0.0
-      '@remix-run/test': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@typescript-eslint/scope-manager': 8.76.0
+      chokidar: 5.0.0
+      magic-string: 0.30.21
+      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      source-map-js: 1.2.2
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
+
+  '@remix-run/cli@1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)':
+    dependencies:
+      '@remix-run/assets': 1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/data-table': 1.2.1
+      '@remix-run/data-table-mysql': 1.1.2
+      '@remix-run/data-table-postgres': 1.0.3
+      '@remix-run/data-table-sqlite': 1.1.2
+      '@remix-run/terminal': 1.0.0
+      '@remix-run/test': 1.2.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
       jsonc-parser: 3.3.1
       semver: 7.8.5
     transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
       - mysql2
       - pg
+      - playwright
 
-  '@remix-run/component-hmr@1.0.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/component-hmr@1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
+      '@typescript-eslint/scope-manager': 8.76.0
       magic-string: 0.30.21
-      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       source-map-js: 1.2.2
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/component@1.2.0':
+  '@remix-run/component@1.5.0':
     dependencies:
       '@types/dom-navigation': 1.0.7
 
-  '@remix-run/compression-middleware@1.0.2':
+  '@remix-run/compression-middleware@1.0.5':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/mime': 1.0.0
-      '@remix-run/response': 1.0.2
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/mime': 1.0.1
+      '@remix-run/response': 1.0.5
 
-  '@remix-run/cookie@1.0.2':
+  '@remix-run/cookie@1.0.4':
     dependencies:
-      '@remix-run/headers': 1.1.0
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/cop-middleware@1.0.0':
+  '@remix-run/cop-middleware@1.0.3':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
+      '@remix-run/fetch-router': 1.1.1
 
-  '@remix-run/cors-middleware@1.0.2':
+  '@remix-run/cors-middleware@1.0.5':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/headers': 1.1.0
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/csp-middleware@1.0.0':
+  '@remix-run/csp-middleware@1.0.3':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/headers': 1.1.0
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/csrf-middleware@1.0.1':
+  '@remix-run/csrf-middleware@1.0.4':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/session': 1.0.1
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/data-schema@1.0.0':
+  '@remix-run/data-schema@1.0.2':
     dependencies:
       '@standard-schema/spec': 1.1.0
 
-  '@remix-run/data-table-mysql@1.0.0':
+  '@remix-run/data-table-mysql@1.1.2':
     dependencies:
-      '@remix-run/data-table': 1.0.0
+      '@remix-run/data-table': 1.2.1
 
-  '@remix-run/data-table-postgres@1.0.0':
+  '@remix-run/data-table-postgres@1.0.3':
     dependencies:
-      '@remix-run/data-table': 1.0.0
+      '@remix-run/data-table': 1.2.1
 
-  '@remix-run/data-table-sqlite@1.0.0':
+  '@remix-run/data-table-sqlite@1.1.2':
     dependencies:
-      '@remix-run/data-table': 1.0.0
+      '@remix-run/data-table': 1.2.1
 
-  '@remix-run/data-table@1.0.0': {}
+  '@remix-run/data-table@1.2.1': {}
 
-  '@remix-run/fetch-proxy@1.0.2':
+  '@remix-run/fetch-proxy@1.0.4':
     dependencies:
-      '@remix-run/headers': 1.1.0
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/fetch-router@1.0.0':
+  '@remix-run/fetch-router@1.1.1':
     dependencies:
-      '@remix-run/route-pattern': 1.0.0
+      '@remix-run/route-pattern': 1.1.0
 
-  '@remix-run/file-storage-s3@1.1.1':
+  '@remix-run/file-storage-s3@1.1.3':
     dependencies:
-      '@remix-run/file-storage': 1.0.1
+      '@remix-run/file-storage': 1.0.3
       aws4fetch: 1.0.20
 
-  '@remix-run/file-storage@1.0.1':
+  '@remix-run/file-storage@1.0.3':
     dependencies:
-      '@remix-run/fs': 1.0.0
-      '@remix-run/lazy-file': 5.0.8
+      '@remix-run/fs': 1.0.2
+      '@remix-run/lazy-file': 5.0.9
 
-  '@remix-run/form-data-middleware@1.1.1':
+  '@remix-run/form-data-middleware@1.1.4':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/form-data-parser': 1.1.1
-      '@remix-run/headers': 1.1.0
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/form-data-parser': 1.1.3
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/form-data-parser@1.1.1':
+  '@remix-run/form-data-parser@1.1.3':
     dependencies:
-      '@remix-run/headers': 1.1.0
-      '@remix-run/multipart-parser': 1.1.1
+      '@remix-run/headers': 1.1.2
+      '@remix-run/multipart-parser': 1.1.3
 
-  '@remix-run/fs@1.0.0':
+  '@remix-run/fs@1.0.2':
     dependencies:
-      '@remix-run/lazy-file': 5.0.8
-      '@remix-run/mime': 1.0.0
+      '@remix-run/lazy-file': 5.0.9
+      '@remix-run/mime': 1.0.1
 
-  '@remix-run/headers@1.1.0': {}
+  '@remix-run/headers@1.1.2': {}
 
-  '@remix-run/html-template@1.0.0': {}
+  '@remix-run/html-template@1.0.1': {}
 
-  '@remix-run/lazy-file@5.0.8':
+  '@remix-run/lazy-file@5.0.9':
     dependencies:
-      '@remix-run/mime': 1.0.0
+      '@remix-run/mime': 1.0.1
 
-  '@remix-run/logger-middleware@1.0.0':
+  '@remix-run/logger-middleware@1.0.3':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
+      '@remix-run/fetch-router': 1.1.1
       '@remix-run/terminal': 1.0.0
 
-  '@remix-run/method-override-middleware@1.0.0':
+  '@remix-run/method-override-middleware@1.0.3':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
+      '@remix-run/fetch-router': 1.1.1
 
-  '@remix-run/mime@1.0.0': {}
+  '@remix-run/mime@1.0.1': {}
 
-  '@remix-run/multipart-parser@1.1.1':
+  '@remix-run/multipart-parser@1.1.3':
     dependencies:
-      '@remix-run/headers': 1.1.0
+      '@remix-run/headers': 1.1.2
 
-  '@remix-run/multiple-import-maps-polyfill@1.0.1':
+  '@remix-run/multiple-import-maps-polyfill@1.0.2':
     dependencies:
       es-module-lexer: 2.3.2
 
   '@remix-run/node-fetch-server@1.0.0': {}
 
-  '@remix-run/node-hmr@1.0.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/node-fetch-server@1.2.0': {}
+
+  '@remix-run/node-hmr@1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
       '@remix-run/terminal': 1.0.0
       chokidar: 5.0.0
-      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      oxc-parser: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       source-map-js: 1.2.2
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/node-tsx@1.0.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/node-tsx@1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
       get-tsconfig: 4.14.3
-      oxc-transform: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      oxc-transform: 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/render-middleware@1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/render-middleware@1.1.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@remix-run/assets': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/component': 1.2.0
-      '@remix-run/csp-middleware': 1.0.0
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/response': 1.0.2
+      '@remix-run/assets': 1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/component': 1.5.0
+      '@remix-run/csp-middleware': 1.0.3
+      '@remix-run/fetch-router': 1.1.1
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/response@1.0.2':
+  '@remix-run/response@1.0.5':
     dependencies:
-      '@remix-run/headers': 1.1.0
-      '@remix-run/html-template': 1.0.0
-      '@remix-run/mime': 1.0.0
+      '@remix-run/headers': 1.1.2
+      '@remix-run/html-template': 1.0.1
+      '@remix-run/mime': 1.0.1
 
-  '@remix-run/route-pattern@1.0.0': {}
+  '@remix-run/route-pattern@1.1.0': {}
 
-  '@remix-run/session-middleware@1.0.2':
+  '@remix-run/session-middleware@1.0.5':
     dependencies:
-      '@remix-run/cookie': 1.0.2
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/session': 1.0.1
+      '@remix-run/cookie': 1.0.4
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/session-storage-memcache@1.0.1':
+  '@remix-run/session-storage-memcache@1.0.2':
     dependencies:
-      '@remix-run/session': 1.0.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/session-storage-redis@1.0.1':
+  '@remix-run/session-storage-redis@1.0.2':
     dependencies:
-      '@remix-run/session': 1.0.1
+      '@remix-run/session': 1.0.2
 
-  '@remix-run/session@1.0.1': {}
+  '@remix-run/session@1.0.2': {}
 
-  '@remix-run/spa@1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
+  '@remix-run/spa@1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)':
     dependencies:
-      '@remix-run/component': 1.2.0
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/render-middleware': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@remix-run/component': 1.5.0
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/render-middleware': 1.1.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  '@remix-run/static-middleware@1.0.2':
+  '@remix-run/static-middleware@1.0.5':
     dependencies:
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/fs': 1.0.0
-      '@remix-run/html-template': 1.0.0
-      '@remix-run/mime': 1.0.0
-      '@remix-run/response': 1.0.2
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/fs': 1.0.2
+      '@remix-run/html-template': 1.0.1
+      '@remix-run/mime': 1.0.1
+      '@remix-run/response': 1.0.5
 
   '@remix-run/tar-parser@1.0.1': {}
 
   '@remix-run/terminal@1.0.0': {}
 
-  '@remix-run/test@1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)':
+  '@remix-run/test@1.2.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)':
     dependencies:
-      '@remix-run/node-tsx': 1.0.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@remix-run/node-tsx': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       '@remix-run/terminal': 1.0.0
       es-module-lexer: 2.3.2
       esbuild: 0.28.1
@@ -4226,6 +4306,9 @@ snapshots:
       v8-to-istanbul: 9.3.0
     optionalDependencies:
       playwright: 1.64.1
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
   '@rolldown/binding-android-arm-eabi@1.2.16':
     optional: true
@@ -4349,80 +4432,80 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.64.0':
     optional: true
 
-  '@sdxc/attribution@2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/attribution@2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
       '@sdxc/duration': 2026.10.13
-      '@sdxc/logger': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@sdxc/logger': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@sdxc/result': 2026.10.13
-      '@sdxc/user-agent': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@sdxc/user-agent': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@sdxc/validate': 2026.10.24
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
     transitivePeerDependencies:
       - '@sdxc/cli'
 
-  '@sdxc/cli@2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/cli@2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
       '@sdxc/iife': 2026.10.23
       '@sdxc/result': 2026.10.13
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@sdxc/duration@2026.10.13':
     dependencies:
       '@sdxc/result': 2026.10.13
 
-  '@sdxc/expression@2026.10.24(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/expression@2026.10.24(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
       '@sdxc/result': 2026.10.13
       '@sdxc/types': 2026.10.13
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@sdxc/iife@2026.10.23': {}
 
-  '@sdxc/logger@2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/logger@2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      '@sdxc/expression': 2026.10.24(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      '@sdxc/random': 2026.10.24(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@sdxc/expression': 2026.10.24(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      '@sdxc/random': 2026.10.24(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@sdxc/result': 2026.10.13
     optionalDependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
-  '@sdxc/random@2026.10.24(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/random@2026.10.24(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     optionalDependencies:
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@sdxc/result@2026.10.13':
     dependencies:
       '@sdxc/types': 2026.10.13
 
-  '@sdxc/robots@2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/robots@2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      '@sdxc/cli': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@sdxc/cli': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@sdxc/result': 2026.10.13
-      '@sdxc/structured-fields': 2026.10.25(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@sdxc/structured-fields': 2026.10.25(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
-  '@sdxc/seo@2026.11.3(patch_hash=7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255)(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/seo@2026.11.3(patch_hash=7ca8be6fedd739259ab6d8d9e3c42e685de48ea7f352810fbfae31d215eef255)(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      '@sdxc/attribution': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      '@sdxc/robots': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@sdxc/attribution': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      '@sdxc/robots': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
     transitivePeerDependencies:
       - '@sdxc/cli'
 
-  '@sdxc/structured-fields@2026.10.25(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/structured-fields@2026.10.25(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
       '@sdxc/result': 2026.10.13
       '@standard-schema/spec': 1.1.0
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@sdxc/types@2026.10.13': {}
 
-  '@sdxc/user-agent@2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))':
+  '@sdxc/user-agent@2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))':
     dependencies:
-      '@sdxc/cli': 2026.11.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@sdxc/cli': 2026.11.3(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
 
   '@sdxc/validate@2026.10.24':
     dependencies:
@@ -4515,6 +4598,18 @@ snapshots:
 
   '@types/parse-json@4.0.2': {}
 
+  '@typescript-eslint/scope-manager@8.76.0':
+    dependencies:
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/visitor-keys': 8.76.0
+
+  '@typescript-eslint/types@8.76.0': {}
+
+  '@typescript-eslint/visitor-keys@8.76.0':
+    dependencies:
+      '@typescript-eslint/types': 8.76.0
+      eslint-visitor-keys: 5.0.1
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
 
@@ -4586,6 +4681,8 @@ snapshots:
   agent-base@6.0.2(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - supports-color
 
   ansi-styles@4.3.0:
     dependencies:
@@ -4601,6 +4698,9 @@ snapshots:
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@7.2.0)
       proxy-from-env: 2.1.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
 
   balanced-match@1.0.2: {}
 
@@ -4625,6 +4725,9 @@ snapshots:
       jsonpack: 1.1.5
       lodash.merge: 4.6.2
       read-pkg-up: 7.0.1
+    transitivePeerDependencies:
+      - debug
+      - supports-color
 
   bytes@3.1.2: {}
 
@@ -4643,6 +4746,7 @@ snapshots:
       blake3-wasm: 2.1.5
       miniflare: 5.20261101.0-beta(@types/node@26.6.6)
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
 
@@ -4772,6 +4876,8 @@ snapshots:
       '@esbuild/win32-ia32': 0.28.1
       '@esbuild/win32-x64': 0.28.1
 
+  eslint-visitor-keys@5.0.1: {}
+
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
@@ -4866,6 +4972,8 @@ snapshots:
     dependencies:
       agent-base: 6.0.2(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - supports-color
 
   husky@4.3.8:
     dependencies:
@@ -5013,6 +5121,7 @@ snapshots:
       ws: 8.21.0
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
 
@@ -5025,6 +5134,7 @@ snapshots:
       ws: 8.21.0
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - utf-8-validate
 
@@ -5054,7 +5164,7 @@ snapshots:
 
   opencollective-postinstall@2.0.3: {}
 
-  oxc-minify@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2):
+  oxc-minify@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3):
     optionalDependencies:
       '@oxc-minify/binding-android-arm-eabi': 0.121.0
       '@oxc-minify/binding-android-arm64': 0.121.0
@@ -5072,12 +5182,15 @@ snapshots:
       '@oxc-minify/binding-linux-x64-gnu': 0.121.0
       '@oxc-minify/binding-linux-x64-musl': 0.121.0
       '@oxc-minify/binding-openharmony-arm64': 0.121.0
-      '@oxc-minify/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@oxc-minify/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       '@oxc-minify/binding-win32-arm64-msvc': 0.121.0
       '@oxc-minify/binding-win32-ia32-msvc': 0.121.0
       '@oxc-minify/binding-win32-x64-msvc': 0.121.0
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
-  oxc-parser@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2):
+  oxc-parser@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3):
     dependencies:
       '@oxc-project/types': 0.121.0
     optionalDependencies:
@@ -5097,10 +5210,13 @@ snapshots:
       '@oxc-parser/binding-linux-x64-gnu': 0.121.0
       '@oxc-parser/binding-linux-x64-musl': 0.121.0
       '@oxc-parser/binding-openharmony-arm64': 0.121.0
-      '@oxc-parser/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@oxc-parser/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       '@oxc-parser/binding-win32-arm64-msvc': 0.121.0
       '@oxc-parser/binding-win32-ia32-msvc': 0.121.0
       '@oxc-parser/binding-win32-x64-msvc': 0.121.0
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
   oxc-resolver@11.24.2:
     optionalDependencies:
@@ -5124,7 +5240,7 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.24.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.24.2
 
-  oxc-transform@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2):
+  oxc-transform@0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3):
     optionalDependencies:
       '@oxc-transform/binding-android-arm-eabi': 0.121.0
       '@oxc-transform/binding-android-arm64': 0.121.0
@@ -5142,10 +5258,13 @@ snapshots:
       '@oxc-transform/binding-linux-x64-gnu': 0.121.0
       '@oxc-transform/binding-linux-x64-musl': 0.121.0
       '@oxc-transform/binding-openharmony-arm64': 0.121.0
-      '@oxc-transform/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@oxc-transform/binding-wasm32-wasi': 0.121.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       '@oxc-transform/binding-win32-arm64-msvc': 0.121.0
       '@oxc-transform/binding-win32-ia32-msvc': 0.121.0
       '@oxc-transform/binding-win32-x64-msvc': 0.121.0
+    transitivePeerDependencies:
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
   oxfmt@0.76.0:
     dependencies:
@@ -5246,19 +5365,17 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  pitlane@1.0.0-alpha.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)):
+  pitlane@1.0.0-alpha.2(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)):
     dependencies:
       '@pitlane/assets': 0.1.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
-      '@pitlane/content': 0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
-      '@pitlane/crawler': 0.3.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      '@pitlane/data-table-d1': 0.3.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
-      '@pitlane/theme': 0.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))
+      '@pitlane/content': 0.4.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
+      '@pitlane/crawler': 0.3.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      '@pitlane/data-table-d1': 0.3.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
+      '@pitlane/theme': 0.5.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))
       '@pitlane/vite-plugin-fetch-server': 0.1.0(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
-      '@pitlane/vite-plugin-remix': 0.8.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(remix@3.2.0(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
-      remix: 3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@pitlane/vite-plugin-remix': 0.8.0(remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1))
+      remix: 3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
       vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - satteri
 
   pkg-dir@5.0.0:
     dependencies:
@@ -5297,63 +5414,63 @@ snapshots:
 
   readdirp@5.1.1: {}
 
-  remix@3.2.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1):
+  remix@3.5.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1):
     dependencies:
-      '@remix-run/assert': 1.0.0
-      '@remix-run/assets': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/async-context-middleware': 1.0.0
-      '@remix-run/auth': 1.0.1
-      '@remix-run/auth-middleware': 1.0.1
-      '@remix-run/cli': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
-      '@remix-run/component': 1.2.0
-      '@remix-run/component-hmr': 1.0.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/compression-middleware': 1.0.2
-      '@remix-run/cookie': 1.0.2
-      '@remix-run/cop-middleware': 1.0.0
-      '@remix-run/cors-middleware': 1.0.2
-      '@remix-run/csp-middleware': 1.0.0
-      '@remix-run/csrf-middleware': 1.0.1
-      '@remix-run/data-schema': 1.0.0
-      '@remix-run/data-table': 1.0.0
-      '@remix-run/data-table-mysql': 1.0.0
-      '@remix-run/data-table-postgres': 1.0.0
-      '@remix-run/data-table-sqlite': 1.0.0
-      '@remix-run/fetch-proxy': 1.0.2
-      '@remix-run/fetch-router': 1.0.0
-      '@remix-run/file-storage': 1.0.1
-      '@remix-run/file-storage-s3': 1.1.1
-      '@remix-run/form-data-middleware': 1.1.1
-      '@remix-run/form-data-parser': 1.1.1
-      '@remix-run/fs': 1.0.0
-      '@remix-run/headers': 1.1.0
-      '@remix-run/html-template': 1.0.0
-      '@remix-run/lazy-file': 5.0.8
-      '@remix-run/logger-middleware': 1.0.0
-      '@remix-run/method-override-middleware': 1.0.0
-      '@remix-run/mime': 1.0.0
-      '@remix-run/multipart-parser': 1.1.1
-      '@remix-run/multiple-import-maps-polyfill': 1.0.1
-      '@remix-run/node-fetch-server': 1.0.0
-      '@remix-run/node-hmr': 1.0.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/node-tsx': 1.0.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/render-middleware': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/response': 1.0.2
-      '@remix-run/route-pattern': 1.0.0
-      '@remix-run/session': 1.0.1
-      '@remix-run/session-middleware': 1.0.2
-      '@remix-run/session-storage-memcache': 1.0.1
-      '@remix-run/session-storage-redis': 1.0.1
-      '@remix-run/spa': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
-      '@remix-run/static-middleware': 1.0.2
+      '@remix-run/assert': 1.0.1
+      '@remix-run/assets': 1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/async-context-middleware': 1.0.3
+      '@remix-run/auth': 1.0.4
+      '@remix-run/auth-middleware': 1.0.4
+      '@remix-run/bun-hmr': 0.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/cli': 1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
+      '@remix-run/component': 1.5.0
+      '@remix-run/component-hmr': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/compression-middleware': 1.0.5
+      '@remix-run/cookie': 1.0.4
+      '@remix-run/cop-middleware': 1.0.3
+      '@remix-run/cors-middleware': 1.0.5
+      '@remix-run/csp-middleware': 1.0.3
+      '@remix-run/csrf-middleware': 1.0.4
+      '@remix-run/data-schema': 1.0.2
+      '@remix-run/data-table': 1.2.1
+      '@remix-run/data-table-mysql': 1.1.2
+      '@remix-run/data-table-postgres': 1.0.3
+      '@remix-run/data-table-sqlite': 1.1.2
+      '@remix-run/fetch-proxy': 1.0.4
+      '@remix-run/fetch-router': 1.1.1
+      '@remix-run/file-storage': 1.0.3
+      '@remix-run/file-storage-s3': 1.1.3
+      '@remix-run/form-data-middleware': 1.1.4
+      '@remix-run/form-data-parser': 1.1.3
+      '@remix-run/fs': 1.0.2
+      '@remix-run/headers': 1.1.2
+      '@remix-run/html-template': 1.0.1
+      '@remix-run/lazy-file': 5.0.9
+      '@remix-run/logger-middleware': 1.0.3
+      '@remix-run/method-override-middleware': 1.0.3
+      '@remix-run/mime': 1.0.1
+      '@remix-run/multipart-parser': 1.1.3
+      '@remix-run/multiple-import-maps-polyfill': 1.0.2
+      '@remix-run/node-fetch-server': 1.2.0
+      '@remix-run/node-hmr': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/node-tsx': 1.0.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/render-middleware': 1.1.3(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/response': 1.0.5
+      '@remix-run/route-pattern': 1.1.0
+      '@remix-run/session': 1.0.2
+      '@remix-run/session-middleware': 1.0.5
+      '@remix-run/session-storage-memcache': 1.0.2
+      '@remix-run/session-storage-redis': 1.0.2
+      '@remix-run/spa': 1.0.5(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      '@remix-run/static-middleware': 1.0.5
       '@remix-run/tar-parser': 1.0.1
       '@remix-run/terminal': 1.0.0
-      '@remix-run/test': 1.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(playwright@1.64.1)
+      '@remix-run/test': 1.2.2(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(playwright@1.64.1)
     optionalDependencies:
       playwright: 1.64.1
     transitivePeerDependencies:
-      - mysql2
-      - pg
-      - redis
+      - '@emnapi/core'
+      - '@emnapi/runtime'
 
   resolve-from@4.0.0: {}
 
