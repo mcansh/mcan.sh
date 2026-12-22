@@ -69,7 +69,9 @@ function quoteLike(raw: string | null, value: string): string {
   return `${quote}${escaped}${quote}`
 }
 
-function getStaticPropertyName(node: ESTree.ObjectProperty): string | null {
+function getStaticPropertyName(
+  node: ESTree.ObjectProperty | ESTree.ObjectMethodProperty,
+): string | null {
   if (node.computed) {
     return null
   }
