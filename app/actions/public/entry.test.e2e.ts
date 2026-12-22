@@ -19,7 +19,7 @@ for (let challenge of [true, false]) {
     ? "a Cloudflare challenge reloads the destination once"
     : "an ordinary 403 renders in the current document"
 
-  test(name, async (t) => {
+  test(name, { timeout: 10_000 }, async (t) => {
     let server = await createTestServer(
       () =>
         new Response(
@@ -29,13 +29,26 @@ for (let challenge of [true, false]) {
     )
     let page = await t.serve(server)
     let requests: string[] = []
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("challengeSeen") == null) {
+        sessionStorage.setItem("challengeSeen", "0")
+      }
+      let mark = () => {
+        if ((document.documentElement?.innerHTML ?? "").includes("Challenge")) {
+          sessionStorage.setItem("challengeSeen", "1")
+        }
+      }
+      mark()
+      setInterval(mark, 10)
+    })
     await page.route("**/entry.js", (route) =>
       route.fulfill({ contentType: "text/javascript", body: entry }),
     )
-    await page.route(/\/resume\?view=full$/, (route) => {
+    await page.route(/\/resume\?view=full$/, async (route) => {
       let request = route.request()
       requests.push(request.resourceType())
       if (request.isNavigationRequest()) {
+        if (challenge) await new Promise((resolve) => setTimeout(resolve, 500))
         return route.fulfill({ contentType: "text/html", body: "Full document" })
       }
       return route.fulfill({
@@ -50,5 +63,9 @@ for (let challenge of [true, false]) {
     await page.getByRole("link", { name: "Resume" }).click()
     await page.getByText(challenge ? "Full document" : "Forbidden").waitFor({ timeout: 3000 })
     assert.deepEqual(requests, challenge ? ["fetch", "document"] : ["fetch"])
+    if (challenge) {
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("challengeSeen")), "0")
+      assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, "/resume?view=full")
+    }
   })
 }

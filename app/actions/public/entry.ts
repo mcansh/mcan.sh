@@ -37,6 +37,7 @@ const app = run({
           // Stop Remix from intercepting the reload as another client navigation.
           app.dispose()
           window.location.reload()
+          return new Promise(() => {})
         }
         return response
       },
