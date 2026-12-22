@@ -62,7 +62,6 @@ export function ResumePage() {
       description={RESUME_DESCRIPTION}
       ogImage={ogImage}
       ogType="profile"
-      fontIndex={0}
       mix={resumeStyle}
       head={jsonLd(
         createProfilePageJsonLd(
@@ -81,7 +80,8 @@ export function ResumePage() {
         <p>Senior Software Engineer</p>
         <p>
           Shelby Township, MI · <a href="mailto:logan+resume@mcan.sh">logan+resume@mcan.sh</a> ·{" "}
-          <a href="https://www.mcan.sh/">mcan.sh</a> · <a href="https://github.com/mcansh">GitHub</a> ·{" "}
+          <a href="https://www.mcan.sh/">mcan.sh</a> ·{" "}
+          <a href="https://github.com/mcansh">GitHub</a> ·{" "}
           <a href="https://linkedin.com/in/loganmcansh">LinkedIn</a>
         </p>
         <p>
@@ -158,6 +158,19 @@ export function ResumePage() {
         </ul>
         <h2>Selected Projects</h2>
         <ul>
+          <li>
+            <strong>
+              <a href="https://github.com/remix-run/remix">Remix</a>:
+            </strong>{" "}
+            Built the flat-routes convention, @remix-run/testing, nightly releases and deployment
+            adapters.
+          </li>
+          <li>
+            <strong>
+              <a href="https://github.com/remix-run/react-router">React Router</a>:
+            </strong>{" "}
+            Core team contributor across React Router and Remix.
+          </li>
           <li>
             <strong>
               <a href="https://github.com/mcansh/remix-fastify">Remix / React Router Fastify</a>:
