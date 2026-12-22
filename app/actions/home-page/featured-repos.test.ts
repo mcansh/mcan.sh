@@ -189,23 +189,26 @@ test("one failed repository omits its count without dropping the others", async 
   assert.equal(entries.size, 3)
 })
 
-test("concurrent cold reads share one GitHub request and return the same count", async () => {
-  let calls = 0
-  let gate = Promise.withResolvers<void>()
-  let { client } = createClient(async () => {
-    calls += 1
-    await gate.promise
-    return githubResponse("live", 9)
-  })
+test("a legacy rate-limit fallback stays blank until the cached response expires", async () => {
   let repo = FEATURED_REPOS[0]
-  assert.ok(repo)
-  let first = loadStats(repo, client)
-  let second = loadStats(repo, client)
-  gate.resolve()
-  assert.equal((await first)?.stars, 9)
-  assert.equal((await second)?.stars, 9)
-  assert.equal((await loadStats(repo, client))?.stars, 9)
-  assert.equal(calls, 1)
+  let key = `https://github-cache.mcan.sh/repos/${repo.owner}/${repo.repo}`
+  let { client, calls, entries } = createClient(() => githubResponse(null, 33_493))
+  let legacy = Response.json(
+    { description: null, stars: 33_493 },
+    {
+      headers: { "Cache-Control": "public, max-age=3600" },
+    },
+  )
+  entries.set(key, legacy)
+
+  assert.equal(await loadStats(repo, client), null)
+  assert.equal(calls.length, 0)
+  assert.equal(entries.get(key), legacy)
+
+  entries.delete(key)
+  assert.equal((await loadStats(repo, client))?.stars, 33_493)
+  assert.equal((await loadStats(repo, client))?.stars, 33_493)
+  assert.equal(calls.length, 1)
 })
 
 test("a corrupt cache entry is ignored and replaced by a fresh GitHub response", async () => {

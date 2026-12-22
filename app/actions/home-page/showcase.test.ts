@@ -63,16 +63,24 @@ test("the resume lists Remix and React Router with the existing projects", async
 })
 
 test(
-  "the homepage streams fresh counts after the projects and reuses cached counts",
+  "the homepage streams fresh counts after a cancelled cold visit and reuses cached counts",
   { timeout: 5000 },
   async (t) => {
     stubEnv(t, "NODE_ENV", "development")
+    let abandoned = Promise.withResolvers<void>()
     let github = Promise.withResolvers<void>()
     let urls: string[] = []
     let started = Promise.withResolvers<void>()
+    let abandonedStarted = Promise.withResolvers<void>()
+    t.after(() => abandoned.resolve())
     t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => {
       urls.push(input instanceof Request ? input.url : input instanceof URL ? input.href : input)
-      if (urls.length === 4) started.resolve()
+      if (urls.length <= 4) {
+        if (urls.length === 4) abandonedStarted.resolve()
+        await abandoned.promise
+        return new Response(null, { status: 503 })
+      }
+      if (urls.length === 8) started.resolve()
       await github.promise
       return Response.json({ description: null, stargazers_count: 123456 })
     })
@@ -97,6 +105,11 @@ test(
       parseEnv({ CLOUDINARY_CLOUD_NAME: "website-test" }, "development"),
       router,
     )
+    let cancelled = await worker.fetch(new Request("https://mcan.sh/"))
+    assert.ok(cancelled.body)
+    await abandonedStarted.promise
+    await cancelled.body.cancel()
+
     let response = await worker.fetch(new Request("https://mcan.sh/"))
     assert.equal(response.status, 200)
     assert.ok(response.body)
@@ -109,7 +122,7 @@ test(
     }
     assert.doesNotMatch(html, /\d stars?\b/)
     await started.promise
-    assert.deepEqual(urls.toSorted(), [
+    assert.deepEqual(urls.slice(4).toSorted(), [
       "https://api.github.com/repos/mcansh/remix-fastify",
       "https://api.github.com/repos/mcansh/vite-plugin-svg-sprite",
       "https://api.github.com/repos/remix-run/react-router",
@@ -124,7 +137,7 @@ test(
     assert.equal(html.match(/123,456 stars/g)?.length, 4)
     let warm = await worker.fetch(new Request("https://mcan.sh/"))
     assert.equal((await warm.text()).match(/123,456 stars/g)?.length, 4)
-    assert.equal(urls.length, 4)
+    assert.equal(urls.length, 8)
   },
 )
 

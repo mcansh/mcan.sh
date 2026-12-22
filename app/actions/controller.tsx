@@ -5,8 +5,8 @@ import { HomePage } from "./home-page.tsx"
 import {
   FEATURED_REPOS,
   formatStarCount,
-  pageRepoClient,
   loadStats,
+  pageRepoClient,
 } from "./home-page/featured-repos.ts"
 import { createManifestResponse } from "./manifest.ts"
 import { ResumePage } from "./resume-page.tsx"
@@ -24,7 +24,7 @@ export default createController(routes, {
       if (!repo || context.headers.get("X-Remix-Frame") !== "true") {
         return new Response("Not Found", { status: 404 })
       }
-      let stats = await loadStats(repo, pageRepoClient(null))
+      let stats = await loadStats(repo, pageRepoClient(context.request.signal))
       return context.render(<span>{stats === null ? null : formatStarCount(stats.stars)}</span>, {
         headers: { "X-Robots-Tag": "noindex", Vary: "X-Remix-Frame" },
       })

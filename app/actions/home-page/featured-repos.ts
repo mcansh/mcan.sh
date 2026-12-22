@@ -1,6 +1,7 @@
 import { Octokit } from "@octokit/core"
 import { RequestError } from "@octokit/request-error"
 import * as s from "remix/data-schema"
+import { CacheControl } from "remix/headers/cache-control"
 
 const GITHUB_USER_AGENT = "personal-website (https://www.mcan.sh)"
 const CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
@@ -112,20 +113,7 @@ export function formatStarCount(stars: number): string {
   return `${stars.toLocaleString("en-US")} ${label}`
 }
 
-const pending = new Map<string, Promise<RepoStats | null>>()
-
-export function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
-  let key = `${repo.owner}/${repo.repo}`
-  let current = pending.get(key)
-  if (current) return current
-  let task = fetchStats(repo, client).finally(() => {
-    pending.delete(key)
-  })
-  pending.set(key, task)
-  return task
-}
-
-async function fetchStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
+export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
   let cached = await readCache(repo, client)
   if (cached !== undefined) return cached
   try {
@@ -174,6 +162,9 @@ async function readCache(
     if (hit === undefined) return undefined
     let parsed = s.parseSafe(s.nullable(cachedStatsSchema), await hit.json())
     if (!parsed.success) return undefined
+    // Legacy rate-limit entries stored fallback counts with a shorter TTL than live counts.
+    let maxAge = CacheControl.from(hit.headers.get("Cache-Control")).maxAge
+    if (maxAge !== undefined && maxAge > 0 && maxAge <= RATE_LIMIT_MAX_SECONDS) return null
     return parsed.value
   } catch {
     return undefined
