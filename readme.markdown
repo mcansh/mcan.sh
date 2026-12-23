@@ -4,7 +4,7 @@ This is my [website](https://www.mcan.sh). It's pretty simple.
 
 ## Homepage
 
-The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. Each card shows the cached star count, or the built-in count when the cache has no entry. The page does not wait on GitHub. A missing count is refreshed after the response through the Worker `waitUntil` hook, and one refresh is shared by concurrent requests for the same repository. Octokit reads the public GitHub API. A successful response stays in the Workers Cache API for 24 hours, so a later visit shows that count. If GitHub is unavailable, the built-in count stays. A rate limit is remembered for the Retry-After or reset window, up to one hour. Each card shows a hand-written summary.
+The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. Each card shows a hand-written summary and reserves a line for the star count so the GitHub link stays in place. The cards render immediately, and their Remix frames stream the counts into the same response, including on a first visit. Octokit reads the public GitHub API on a cache miss. The Workers Cache API stores successful counts for 24 hours. The line stays blank if GitHub fails or rate limits the lookup. A rate limit is remembered for the Retry-After or reset window, up to one hour.
 
 ## Running Locally
 

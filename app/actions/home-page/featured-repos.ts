@@ -1,6 +1,7 @@
 import { Octokit } from "@octokit/core"
 import { RequestError } from "@octokit/request-error"
 import * as s from "remix/data-schema"
+import { CacheControl } from "remix/headers/cache-control"
 
 const GITHUB_USER_AGENT = "personal-website (https://www.mcan.sh)"
 const CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
@@ -16,7 +17,6 @@ export type FeaturedRepo = {
   name: string
   role: ProjectRole
   blurb: string
-  fallbackStars: number
 }
 
 export type ResponseCache = {
@@ -56,7 +56,6 @@ export const FEATURED_REPOS = [
     role: "Remix Core Team",
     blurb:
       "Built the flat-routes convention, @remix-run/testing, nightly releases and deployment adapters.",
-    fallbackStars: 33_493,
   },
   {
     owner: "remix-run",
@@ -64,7 +63,6 @@ export const FEATURED_REPOS = [
     name: "React Router",
     role: "Remix Core Team",
     blurb: "Core team contributor across React Router and Remix.",
-    fallbackStars: 56_669,
   },
   {
     owner: "mcansh",
@@ -72,7 +70,6 @@ export const FEATURED_REPOS = [
     name: "remix-fastify",
     role: "Author & maintainer",
     blurb: "Fastify server adapter and Vite dev plugin for serving Remix and React Router apps.",
-    fallbackStars: 221,
   },
   {
     owner: "mcansh",
@@ -80,7 +77,6 @@ export const FEATURED_REPOS = [
     name: "vite-plugin-svg-sprite",
     role: "Author & maintainer",
     blurb: "Vite plugin that combines imported SVGs into one cacheable sprite sheet.",
-    fallbackStars: 29,
   },
 ] as const satisfies readonly FeaturedRepo[]
 
@@ -117,36 +113,9 @@ export function formatStarCount(stars: number): string {
   return `${stars.toLocaleString("en-US")} ${label}`
 }
 
-function fallbackStats(repo: FeaturedRepo): RepoStats {
-  return { description: null, stars: repo.fallbackStars }
-}
-
-const refreshes = new Map<string, Promise<void>>()
-
-export function readCachedStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
-  return readCache(repo, client)
-}
-
-export function refreshMissing(repo: FeaturedRepo, client: RepoClient): Promise<void> {
-  let key = `${repo.owner}/${repo.repo}`
-  let current = refreshes.get(key)
-  if (current !== undefined) return current
-  let task: Promise<void>
-  task = loadStats(repo, client)
-    .then(
-      () => undefined,
-      () => undefined,
-    )
-    .finally(() => {
-      if (refreshes.get(key) === task) refreshes.delete(key)
-    })
-  refreshes.set(key, task)
-  return task
-}
-
-export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats> {
+export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
   let cached = await readCache(repo, client)
-  if (cached !== null) return cached
+  if (cached !== undefined) return cached
   try {
     let { data } = await github.request("GET /repos/{owner}/{repo}", {
       owner: repo.owner,
@@ -155,20 +124,19 @@ export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise
       request: { fetch: client.fetch, signal: requestSignal(client) },
     })
     let parsed = s.parseSafe(githubRepoSchema, data)
-    if (!parsed.success) return fallbackStats(repo)
+    if (!parsed.success) return null
     await writeCache(repo, parsed.value, client, CACHE_MAX_AGE_SECONDS)
     return parsed.value
   } catch (error) {
-    let fallback = fallbackStats(repo)
     if (error instanceof RequestError && (error.status === 403 || error.status === 429)) {
       let headers = error.response?.headers
       let seconds = rateLimitSeconds(
         headers?.["retry-after"]?.toString(),
         headers?.["x-ratelimit-reset"]?.toString(),
       )
-      await writeCache(repo, fallback, client, seconds)
+      await writeCache(repo, null, client, seconds)
     }
-    return fallback
+    return null
   }
 }
 
@@ -184,16 +152,22 @@ function requestSignal(client: RepoClient): AbortSignal {
   return AbortSignal.any([timeout, client.signal])
 }
 
-async function readCache(repo: FeaturedRepo, client: RepoClient): Promise<RepoStats | null> {
-  if (client.cache === null) return null
+async function readCache(
+  repo: FeaturedRepo,
+  client: RepoClient,
+): Promise<RepoStats | null | undefined> {
+  if (client.cache === null) return undefined
   try {
     let hit = await client.cache.match(cacheRequest(repo))
-    if (hit === undefined) return null
-    let parsed = s.parseSafe(cachedStatsSchema, await hit.json())
-    if (!parsed.success) return null
+    if (hit === undefined) return undefined
+    let parsed = s.parseSafe(s.nullable(cachedStatsSchema), await hit.json())
+    if (!parsed.success) return undefined
+    // Legacy rate-limit entries stored fallback counts with a shorter TTL than live counts.
+    let maxAge = CacheControl.from(hit.headers.get("Cache-Control")).maxAge
+    if (maxAge !== undefined && maxAge > 0 && maxAge <= RATE_LIMIT_MAX_SECONDS) return null
     return parsed.value
   } catch {
-    return null
+    return undefined
   }
 }
 
@@ -229,7 +203,7 @@ function clampRateLimit(seconds: number): number {
 
 async function writeCache(
   repo: FeaturedRepo,
-  stats: RepoStats,
+  stats: RepoStats | null,
   client: RepoClient,
   maxAgeSeconds: number,
 ): Promise<void> {

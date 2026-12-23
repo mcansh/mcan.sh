@@ -7,7 +7,7 @@ import { personUrl } from "../utils/canonical-host.ts"
 import { getMugshotURL, getOpenGraphImageUrl } from "../utils/cloudinary.ts"
 import { getSeo } from "../utils/public-origin.ts"
 import { createPersonJsonLd, Document, jsonLd } from "./document.tsx"
-import { FEATURED_REPOS, formatStarCount } from "./home-page/featured-repos.ts"
+import { FEATURED_REPOS } from "./home-page/featured-repos.ts"
 
 const footerLink = css({
   fontSize: "var(--text-sm)",
@@ -350,6 +350,7 @@ export function HomePage() {
                 </p>
                 <p
                   mix={css({
+                    minHeight: "1lh",
                     fontSize: "var(--text-sm)",
                     lineHeight: "var(--text-sm--line-height)",
                     marginBottom: "1rem",
@@ -359,10 +360,7 @@ export function HomePage() {
                     },
                   })}
                 >
-                  <Frame
-                    src={routes.stars.href({ repo: project.repo })}
-                    fallback={formatStarCount(project.fallbackStars)}
-                  />
+                  <Frame src={routes.stars.href({ repo: project.repo })} fallback={<span />} />
                 </p>
                 <a
                   href={`https://github.com/${project.owner}/${project.repo}`}
