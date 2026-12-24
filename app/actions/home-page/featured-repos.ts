@@ -32,9 +32,16 @@ type RepoStats = {
   stars: number
 }
 
+const starCountSchema = s.number().refine((value) => Number.isInteger(value) && value >= 0, "stars")
+
 const repoStarsSchema = s.object({
-  stargazers_count: s.number().refine((value) => Number.isInteger(value) && value >= 0, "stars"),
+  stargazers_count: starCountSchema,
 })
+
+const cachedStarsSchema = s.union([
+  repoStarsSchema,
+  s.object({ stars: starCountSchema }).transform((value) => ({ stargazers_count: value.stars })),
+])
 
 export const FEATURED_REPOS = [
   {
@@ -153,7 +160,7 @@ async function readCache(
   try {
     let hit = await client.cache.match(cacheRequest(repo))
     if (hit === undefined) return undefined
-    let parsed = s.parseSafe(s.nullable(repoStarsSchema), await hit.json())
+    let parsed = s.parseSafe(s.nullable(cachedStarsSchema), await hit.json())
     if (!parsed.success) return undefined
     // Legacy rate-limit entries stored fallback counts with a shorter TTL than live counts.
     let maxAge = CacheControl.from(hit.headers.get("Cache-Control")).maxAge

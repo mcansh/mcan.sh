@@ -193,7 +193,7 @@ test("a legacy rate-limit fallback stays blank until the cached response expires
   let key = `https://github-cache.mcan.sh/repos/${repo.owner}/${repo.repo}`
   let { client, calls, entries } = createClient(() => githubResponse(33_493))
   let legacy = Response.json(
-    { stargazers_count: 33_493 },
+    { description: null, stars: 33_493 },
     {
       headers: { "Cache-Control": "public, max-age=3600" },
     },
@@ -208,6 +208,24 @@ test("a legacy rate-limit fallback stays blank until the cached response expires
   assert.equal((await loadStats(repo, client))?.stars, 33_493)
   assert.equal((await loadStats(repo, client))?.stars, 33_493)
   assert.equal(calls.length, 1)
+})
+
+test("a previous cache entry with description and stars is reused until it expires", async () => {
+  let repo = FEATURED_REPOS[0]
+  let key = `https://github-cache.mcan.sh/repos/${repo.owner}/${repo.repo}`
+  let { client, calls, entries } = createClient(() => githubResponse(1))
+  entries.set(
+    key,
+    Response.json(
+      { description: "cached", stars: 12 },
+      {
+        headers: { "Cache-Control": "public, max-age=86400" },
+      },
+    ),
+  )
+
+  assert.equal((await loadStats(repo, client))?.stars, 12)
+  assert.equal(calls.length, 0)
 })
 
 test("a corrupt cache entry is ignored and replaced by a fresh GitHub response", async () => {
