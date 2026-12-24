@@ -60,8 +60,8 @@ function createClient(
   }
 }
 
-function githubResponse(description: string | null, stars: number): Response {
-  return Response.json({ description, stargazers_count: stars, private: false })
+function githubResponse(stars: number): Response {
+  return Response.json({ description: "unused", stargazers_count: stars, private: false })
 }
 
 test("a successful GitHub response is parsed, cached for a day, and reused", async () => {
@@ -75,7 +75,7 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
     let repo = url.slice("https://api.github.com/repos/".length)
     let stars = starsByRepo.get(repo)
     assert.notEqual(stars, undefined)
-    return githubResponse(`${repo} description`, stars ?? 0)
+    return githubResponse(stars ?? 0)
   })
 
   let first = await loadAllStats(client)
@@ -96,8 +96,7 @@ test("a successful GitHub response is parsed, cached for a day, and reused", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=86400")
     let repo = decodeURIComponent(url.split("/repos/")[1] ?? "")
     assert.deepEqual(await response.clone().json(), {
-      description: `${repo} description`,
-      stars: starsByRepo.get(repo),
+      stargazers_count: starsByRepo.get(repo),
     })
   }
 
@@ -112,7 +111,7 @@ test("GitHub errors, bad payloads, and timeouts omit counts and skip the cache",
     () => new Response(null, { status: 500 }),
     () => new Response("not-json", { status: 200 }),
     () => Response.json({ description: "missing stars" }),
-    () => Response.json({ description: 12, stargazers_count: 10 }),
+    () => Response.json({ stargazers_count: "10" }),
     async (_url, init) => {
       let signal = init?.signal
       if (signal == null) throw new Error("expected an abort signal")
@@ -179,7 +178,7 @@ test("an exhausted primary quota uses x-ratelimit-reset and caps the pause at on
 test("one failed repository omits its count without dropping the others", async () => {
   let { client, entries } = createClient((url) => {
     if (url.endsWith("/remix-fastify")) return new Response(null, { status: 500 })
-    return githubResponse("ok", 7)
+    return githubResponse(7)
   })
   let projects = await loadAllStats(client)
   assert.deepEqual(
@@ -192,7 +191,7 @@ test("one failed repository omits its count without dropping the others", async 
 test("a legacy rate-limit fallback stays blank until the cached response expires", async () => {
   let repo = FEATURED_REPOS[0]
   let key = `https://github-cache.mcan.sh/repos/${repo.owner}/${repo.repo}`
-  let { client, calls, entries } = createClient(() => githubResponse(null, 33_493))
+  let { client, calls, entries } = createClient(() => githubResponse(33_493))
   let legacy = Response.json(
     { description: null, stars: 33_493 },
     {
@@ -211,8 +210,26 @@ test("a legacy rate-limit fallback stays blank until the cached response expires
   assert.equal(calls.length, 1)
 })
 
+test("a previous cache entry with description and stars is reused until it expires", async () => {
+  let repo = FEATURED_REPOS[0]
+  let key = `https://github-cache.mcan.sh/repos/${repo.owner}/${repo.repo}`
+  let { client, calls, entries } = createClient(() => githubResponse(1))
+  entries.set(
+    key,
+    Response.json(
+      { description: "cached", stars: 12 },
+      {
+        headers: { "Cache-Control": "public, max-age=86400" },
+      },
+    ),
+  )
+
+  assert.equal((await loadStats(repo, client))?.stars, 12)
+  assert.equal(calls.length, 0)
+})
+
 test("a corrupt cache entry is ignored and replaced by a fresh GitHub response", async () => {
-  let { client, entries } = createClient(() => githubResponse("fresh", 8))
+  let { client, entries } = createClient(() => githubResponse(8))
   if (client.cache === null) throw new Error("expected a cache")
   let cache = client.cache
   let match = cache.match.bind(cache)
@@ -230,5 +247,5 @@ test("a corrupt cache entry is ignored and replaced by a fresh GitHub response",
     [...entries.values()].map(async (response) => response.clone().json()),
   )
   assert.equal(bodies.length, 4)
-  assert.ok(bodies.some((body) => body.description === "fresh" && body.stars === 8))
+  assert.ok(bodies.some((body) => body.stargazers_count === 8))
 })

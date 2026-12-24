@@ -1,5 +1,3 @@
-import { Octokit } from "@octokit/core"
-import { RequestError } from "@octokit/request-error"
 import * as s from "remix/data-schema"
 import { CacheControl } from "remix/headers/cache-control"
 
@@ -7,7 +5,6 @@ const GITHUB_USER_AGENT = "personal-website (https://www.mcan.sh)"
 const CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
 const RATE_LIMIT_DEFAULT_SECONDS = 60
 const RATE_LIMIT_MAX_SECONDS = 60 * 60
-const github = new Octokit({ userAgent: GITHUB_USER_AGENT })
 
 type ProjectRole = "Remix Core Team" | "Author & maintainer"
 
@@ -32,21 +29,19 @@ export type RepoClient = {
 }
 
 type RepoStats = {
-  description: string | null
   stars: number
 }
 
-const githubRepoSchema = s
-  .object({
-    description: s.nullable(s.string()),
-    stargazers_count: s.number().refine((value) => Number.isInteger(value) && value >= 0, "stars"),
-  })
-  .transform((value) => ({ description: value.description, stars: value.stargazers_count }))
+const starCountSchema = s.number().refine((value) => Number.isInteger(value) && value >= 0, "stars")
 
-const cachedStatsSchema = s.object({
-  description: s.nullable(s.string()),
-  stars: s.number().refine((value) => Number.isInteger(value) && value >= 0, "stars"),
+const repoStarsSchema = s.object({
+  stargazers_count: starCountSchema,
 })
+
+const cachedStarsSchema = s.union([
+  repoStarsSchema,
+  s.object({ stars: starCountSchema }).transform((value) => ({ stargazers_count: value.stars })),
+])
 
 export const FEATURED_REPOS = [
   {
@@ -117,25 +112,30 @@ export async function loadStats(repo: FeaturedRepo, client: RepoClient): Promise
   let cached = await readCache(repo, client)
   if (cached !== undefined) return cached
   try {
-    let { data } = await github.request("GET /repos/{owner}/{repo}", {
-      owner: repo.owner,
-      repo: repo.repo,
-      headers: { Accept: "application/vnd.github+json" },
-      request: { fetch: client.fetch, signal: requestSignal(client) },
-    })
-    let parsed = s.parseSafe(githubRepoSchema, data)
-    if (!parsed.success) return null
-    await writeCache(repo, parsed.value, client, CACHE_MAX_AGE_SECONDS)
-    return parsed.value
-  } catch (error) {
-    if (error instanceof RequestError && (error.status === 403 || error.status === 429)) {
-      let headers = error.response?.headers
+    let response = await client.fetch(
+      `https://api.github.com/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": GITHUB_USER_AGENT,
+        },
+        signal: requestSignal(client),
+      },
+    )
+    if (response.status === 403 || response.status === 429) {
       let seconds = rateLimitSeconds(
-        headers?.["retry-after"]?.toString(),
-        headers?.["x-ratelimit-reset"]?.toString(),
+        response.headers.get("Retry-After") ?? undefined,
+        response.headers.get("X-Ratelimit-Reset") ?? undefined,
       )
       await writeCache(repo, null, client, seconds)
+      return null
     }
+    if (!response.ok) return null
+    let parsed = s.parseSafe(repoStarsSchema, await response.json())
+    if (!parsed.success) return null
+    await writeCache(repo, parsed.value, client, CACHE_MAX_AGE_SECONDS)
+    return { stars: parsed.value.stargazers_count }
+  } catch {
     return null
   }
 }
@@ -160,12 +160,12 @@ async function readCache(
   try {
     let hit = await client.cache.match(cacheRequest(repo))
     if (hit === undefined) return undefined
-    let parsed = s.parseSafe(s.nullable(cachedStatsSchema), await hit.json())
+    let parsed = s.parseSafe(s.nullable(cachedStarsSchema), await hit.json())
     if (!parsed.success) return undefined
     // Legacy rate-limit entries stored fallback counts with a shorter TTL than live counts.
     let maxAge = CacheControl.from(hit.headers.get("Cache-Control")).maxAge
     if (maxAge !== undefined && maxAge > 0 && maxAge <= RATE_LIMIT_MAX_SECONDS) return null
-    return parsed.value
+    return parsed.value === null ? null : { stars: parsed.value.stargazers_count }
   } catch {
     return undefined
   }
@@ -203,7 +203,7 @@ function clampRateLimit(seconds: number): number {
 
 async function writeCache(
   repo: FeaturedRepo,
-  stats: RepoStats | null,
+  stats: { stargazers_count: number } | null,
   client: RepoClient,
   maxAgeSeconds: number,
 ): Promise<void> {
