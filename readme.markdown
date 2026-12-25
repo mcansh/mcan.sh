@@ -4,7 +4,7 @@ This is my [website](https://www.mcan.sh). It's pretty simple.
 
 ## Homepage
 
-The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. Each card shows a hand-written summary and reserves a line for the star count so the GitHub link stays in place. The cards render immediately, and their Remix frames stream the counts into the same response, including on a first visit. Octokit reads the public GitHub API on a cache miss. The Workers Cache API stores successful counts for 24 hours. The line stays blank if GitHub fails or rate limits the lookup. A rate limit is remembered for the Retry-After or reset window, up to one hour.
+The homepage lists Remix, React Router, remix-fastify, and vite-plugin-svg-sprite. Each card shows a hand-written summary and reserves a line for the star count so the GitHub link stays in place. The cards render immediately, and their Remix frames stream the counts into the same response, including on a first visit. The Worker fetches the public GitHub API directly on a cache miss. The Workers Cache API stores successful counts for 24 hours. The line stays blank if GitHub fails or rate limits the lookup. A rate limit is remembered for the Retry-After or reset window, up to one hour.
 
 ## Running Locally
 

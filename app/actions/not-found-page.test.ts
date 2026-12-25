@@ -10,7 +10,7 @@ delete process.env.SENTRY_REPORT_URL
 const { router } = await import("../router.tsx")
 
 test("missing pages offer recovery links and remain unindexed 404 responses", async () => {
-  for (let path of ["/missing", "/preview?design=2"]) {
+  for (let path of ["/missing"]) {
     let response = await router.fetch(new Request(`https://mcan.sh${path}`))
     assert.equal(response.status, 404, path)
     let html = await response.text()

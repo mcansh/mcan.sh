@@ -10,8 +10,7 @@ overrides:
 
 allowBuilds:
   esbuild: true
-  husky: true
-  unrs-resolver: true
+  husky: false
   workerd: true
 patchedDependencies:
   '@sdxc/seo@2026.12.15': patches/@sdxc+seo@2026.12.15.patch
