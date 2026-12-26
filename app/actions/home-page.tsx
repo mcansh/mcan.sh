@@ -102,7 +102,6 @@ export function HomePage() {
           "@media (width >= 64rem)": { paddingBlock: "8rem" },
         })}
       >
-        {/* Hero Section */}
         <section
           mix={css({
             maxWidth: "48rem",
@@ -168,7 +167,6 @@ export function HomePage() {
           </p>
         </section>
 
-        {/* Experience Section */}
         <section
           mix={css({
             maxWidth: "48rem",
@@ -177,29 +175,19 @@ export function HomePage() {
             "@media (width >= 64rem)": { marginBottom: "7rem" },
           })}
         >
-          <div
+          <h2
             mix={css({
-              display: "flex",
-              alignItems: "baseline",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "1rem",
+              fontSize: "var(--text-2xl)",
+              lineHeight: "var(--text-2xl--line-height)",
+              fontWeight: 500,
+              textWrap: "balance",
               marginBottom: "1.5rem",
             })}
           >
-            <h2
-              mix={css({
-                fontSize: "var(--text-2xl)",
-                lineHeight: "var(--text-2xl--line-height)",
-                fontWeight: 500,
-                textWrap: "balance",
-              })}
-            >
-              Experience
-            </h2>
-          </div>
+            Experience
+          </h2>
           <div mix={css({ "& > :not(:last-child)": { marginBlockEnd: "1.5rem" } })}>
-            {experience.map((job, index) => (
+            {experience.map((job) => (
               <article
                 key={job.company}
                 mix={css({
@@ -211,7 +199,6 @@ export function HomePage() {
                   },
                   "&:last-child": {
                     borderLeftColor: "transparent",
-                    paddingLeft: "1.5rem",
                   },
                 })}
               >
@@ -259,7 +246,6 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Projects Section */}
         <section
           mix={css({
             maxWidth: "48rem",
@@ -403,7 +389,6 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Footer Links */}
         <footer
           mix={css({
             marginTop: "5rem",
