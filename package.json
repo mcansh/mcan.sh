@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@cld-apis/types": "^0.1.6",
-    "@cloudflare/vite-plugin": "2.2.2",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@oxlint/plugins": "^1.99.0",
     "@types/node": "^26.6.12",
     "cf": "1.2.0",
